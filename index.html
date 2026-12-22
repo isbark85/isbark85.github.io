@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARK INSEONG</title>
+
+  <!-- Google Fonts: Inter & Noto Sans KR for crisp bilingual gallery typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#181818',
+            muted: '#767676',
+            hairline: '#EAEAEA',
+            surface: '#FAFAFA',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base museum/gallery aesthetic refinements */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #181818;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      word-break: keep-all;
+    }
+
+    /* Subtle fade transition for SPA view changes */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-fade {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    /* Architectural monochrome placeholder styling */
+    .placeholder-frame {
+      background-color: #f7f7f7;
+      border: 1px solid #eaeaea;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .placeholder-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        135deg,
+        rgba(24, 24, 24, 0.02) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(24, 24, 24, 0.02) 50%,
+        rgba(24, 24, 24, 0.02) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink selection:bg-ink selection:text-white">
+  <!-- ===================================================================== -->
+  <!-- MOBILE TOP NAVIGATION BAR (Visible on < md screens)                   -->
+  <!-- ===================================================================== -->
+  <header
+    class="md:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline px-5 h-14 flex items-center justify-between"
+  >
+    <button
+      onclick="navigateTo('home')"
+      class="text-sm font-medium tracking-[0.14em] uppercase text-ink hover:opacity-60 transition-opacity"
+    >
+      PARK INSEONG
+    </button>
+
+    <button
+      id="mobile-menu-btn"
+      onclick="toggleMobileMenu()"
+      aria-label="메뉴 열기"
+      class="p-2 -mr-2 text-ink hover:opacity-60 transition-opacity"
+    >
+      <!-- Hamburger Icon -->
+      <svg
+        id="icon-hamburger"
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
+      </svg>
+      <!-- Close Icon -->
+      <svg
+        id="icon-close"
+        class="w-5 h-5 hidden"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-drawer"
+    class="md:hidden fixed inset-x-0 top-14 bottom-0 z-30 bg-white px-6 py-8 hidden flex-col justify-between border-t border-hairline overflow-y-auto"
+  >
+    <nav class="flex flex-col space-y-5">
+      <button
+        onclick="navigateTo('project'); toggleMobileMenu(false);"
+        data-nav="project"
+        class="mobile-nav-link text-left text-base tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+      >
+        PROJECT
+      </button>
+      <button
+        onclick="navigateTo('texts'); toggleMobileMenu(false);"
+        data-nav="texts"
+        class="mobile-nav-link text-left text-base tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+      >
+        TEXTS
+      </button>
+      <button
+        onclick="navigateTo('publication'); toggleMobileMenu(false);"
+        data-nav="publication"
+        class="mobile-nav-link text-left text-base tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+      >
+        PUBLICATION
+      </button>
+      <button
+        onclick="navigateTo('biography'); toggleMobileMenu(false);"
+        data-nav="biography"
+        class="mobile-nav-link text-left text-base tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+      >
+        BIOGRAPHY
+      </button>
+
+      <!-- Instagram Icon directly underneath main menu -->
+      <div class="pt-4 border-t border-hairline">
+        <a
+          id="mobile-instagram-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="inline-flex items-center gap-2 text-muted hover:text-ink transition-opacity hover:opacity-70"
+        >
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.25" cy="6.75" r="0.75" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="text-xs tracking-[0.08em] uppercase">Instagram</span>
+        </a>
+      </div>
+    </nav>
+
+    <p class="text-[11px] text-muted tracking-wide pt-10">© PARK INSEONG</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN LAYOUT SHELL (Desktop Fixed Sidebar + Fluid Content Area)        -->
+  <!-- ===================================================================== -->
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside
+      class="hidden md:flex md:flex-col md:justify-between md:fixed md:inset-y-0 md:left-0 md:w-[220px] bg-white border-r border-hairline px-8 py-12 z-30"
+    >
+      <div>
+        <!-- Artist Name / Home Trigger -->
+        <button
+          onclick="navigateTo('home')"
+          class="text-left text-[15px] font-medium tracking-[0.16em] uppercase text-ink hover:opacity-60 transition-opacity mb-12 block"
+        >
+          PARK INSEONG
+        </button>
+
+        <!-- Primary Vertical Menu -->
+        <nav class="flex flex-col space-y-3.5" aria-label="Main Navigation">
+          <button
+            onclick="navigateTo('project')"
+            data-nav="project"
+            class="desktop-nav-link text-left text-[13px] tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+          >
+            PROJECT
+          </button>
+          <button
+            onclick="navigateTo('texts')"
+            data-nav="texts"
+            class="desktop-nav-link text-left text-[13px] tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+          >
+            TEXTS
+          </button>
+          <button
+            onclick="navigateTo('publication')"
+            data-nav="publication"
+            class="desktop-nav-link text-left text-[13px] tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+          >
+            PUBLICATION
+          </button>
+          <button
+            onclick="navigateTo('biography')"
+            data-nav="biography"
+            class="desktop-nav-link text-left text-[13px] tracking-[0.12em] uppercase text-muted hover:text-ink transition-colors"
+          >
+            BIOGRAPHY
+          </button>
+        </nav>
+
+        <!-- Instagram Icon Link directly below BIOGRAPHY -->
+        <div class="mt-8 pt-6 border-t border-hairline w-12">
+          <a
+            id="desktop-instagram-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            class="inline-block text-ink opacity-75 hover:opacity-40 transition-opacity"
+          >
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.25" cy="6.75" r="0.75" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Copyright Footer -->
+      <div class="text-[11px] text-muted tracking-wider">
+        <p>© Park Inseong</p>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="flex-1 md:ml-[220px] min-h-screen">
+      <div id="app-content" class="max-w-4xl mx-auto px-5 sm:px-8 md:px-14 py-10 md:py-14">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX MODAL (For Artwork Image Zoom in Project Detail)             -->
+  <!-- ===================================================================== -->
+  <div
+    id="lightbox-modal"
+    onclick="closeLightbox(event)"
+    class="fixed inset-0 z-50 bg-white/95 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-8"
+  >
+    <button
+      onclick="closeLightbox(event, true)"
+      aria-label="닫기"
+      class="absolute top-6 right-6 p-2 text-ink hover:opacity-50 transition-opacity"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <div id="lightbox-media" class="w-full max-h-[75vh] flex items-center justify-center"></div>
+      <div id="lightbox-caption" class="mt-5 text-center text-xs sm:text-sm text-muted tracking-wide"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATA & APPLICATION SCRIPT                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. SITE CONFIGURATION (쉽게 수정 가능한 기본 정보)
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      artistNameEn: 'PARK INSEONG',
+      artistNameKr: '박인성',
+      artistNameHanja: '朴寅成',
+      // 실제 인스타그램 계정 주소로 변경해 주세요.
+      instagramUrl: 'https://www.instagram.com/',
+      email: 'contact@inseongpark.com',
+      gallery: 'Yoonsun Gallery, Daegu, South Korea',
+    };
+
+    /**
+     * =========================================================================
+     * 2. HOME / NEWS FEED DATA (연도별 전시·출판 소식)
+     * - image: 실제 이미지 경로(예: 'images/2026-yoonsun.jpg')를 넣으면 자동 표시됩니다.
+     *   비워두면 깔끔한 건축적 플레이스홀더 프레임이 표시됩니다.
+     * =========================================================================
+     */
+    const NEWS_DATA = [
+      {
+        year: '2026',
+        items: [
+          {
+            id: 'news-2026-yoonsun',
+            category: 'Solo Show',
+            title: 'I’ll call you "you"',
+            participants: 'Park Inseong',
+            venue: 'Yoonsun Gallery',
+            date: '06. Nov. – 20. Dec.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '윤선갤러리에서 열리는 박인성 작가의 개인전 《너라고 부를게》는 AI를 단순한 도구가 아닌 협업 대상으로 바라보며, 자연, 기술, 인간이라는 세 가지 축을 중심으로 펼쳐지는 전시입니다.',
+            krFull:
+              '윤선갤러리에서 열리는 박인성 작가의 개인전 《너라고 부를게》는 AI를 단순한 도구가 아닌 협업 대상으로 바라보며, 자연, 기술, 인간이라는 세 가지 축을 중심으로 펼쳐지는 전시입니다. 기술적 매개와 회화적·조형적 감각이 교차하는 지점에서, 인간과 비인간 존재 사이의 새로운 호명과 관계 맺기의 가능성을 탐색합니다.',
+            enShort:
+              'I’ll call you "You", a solo exhibition by Inseong Park at YOONSUN GALLERY, approaches AI not merely as a tool, but as a creative collaborator, unfolding around three axes: nature, technology, and humanity.',
+            enFull:
+              'I’ll call you "You", a solo exhibition by Inseong Park at YOONSUN GALLERY, approaches AI not merely as a tool, but as a creative collaborator, unfolding around three axes: nature, technology, and humanity. At the intersection of technological mediation and tactile visual sensibility, the exhibition explores new modes of addressing and relating between human and non-human entities.',
+          },
+          {
+            id: 'news-2026-beta-earth',
+            category: 'Group Show',
+            title: 'Beta Earth & us: 표면과 진동 사이',
+            participants: 'Park Inseong, Kim Joon',
+            venue: '',
+            date: '08. Sep. – 29. Sep.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '인류세 이후의 감각과 물질성을 다루는 2인전으로, 베타피직스(Betaphysics)적 사유를 바탕으로 빛을 머금은 작업과 한지 작업 사이의 표면과 진동을 탐구합니다.',
+            krFull:
+              '인류세 이후의 감각과 물질성을 다루는 2인전 《Beta Earth & us: 표면과 진동 사이》는 베타피직스(Betaphysics)적 사유를 바탕으로 전개됩니다. 박인성의 빛을 머금은 작업과 한지 작업은 김준의 사운드·진동적 접근과 조응하며, 물질의 표면 너머에 존재하는 미세한 울림과 지각의 층위를 드러냅니다.',
+            enShort:
+              'A two-person exhibition examining post-Anthropocene sensibility and materiality through the lens of Betaphysics, exploring the surface and vibration between luminous works and Hanji pieces.',
+            enFull:
+              'A two-person exhibition examining post-Anthropocene sensibility and materiality through the lens of Betaphysics. Park Inseong’s luminous works and Hanji pieces resonate with Kim Joon’s sonic and vibratory approach, revealing subtle tremors and perceptual layers beneath material surfaces.',
+          },
+          {
+            id: 'news-2026-nanpi',
+            category: 'Group Show',
+            title: 'The Excursion to Nanpi: Sublime of the Medium',
+            participants: '16 Artists',
+            venue: 'Guangdong Museum of Art',
+            date: '21. Apr. – 30. Jun.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '광둥미술관에서 열리는 16인 기획전으로, 매체의 숭고함과 동시대 시각예술에서 물질적·기술적 매체가 확장되는 방식을 조명합니다.',
+            krFull:
+              '광둥미술관(Guangdong Museum of Art)에서 열리는 16인 기획전 《The Excursion to Nanpi: Sublime of the Medium》은 매체의 숭고함과 동시대 시각예술에서 물질적·기술적 매체가 확장되는 방식을 조명합니다. 아시아 및 국제 작가들이 참여하여 각자의 매체 실험을 선보입니다.',
+            enShort:
+              'A group exhibition of 16 artists at Guangdong Museum of Art illuminating the sublime of the medium and the expanding boundaries of material and technological media in contemporary visual art.',
+            enFull:
+              'A group exhibition of 16 artists at Guangdong Museum of Art illuminating the sublime of the medium and the expanding boundaries of material and technological media in contemporary visual art. Participating artists present diverse experimental approaches to medium and perception.',
+          },
+          {
+            id: 'news-2026-sisyphus',
+            category: 'Group Show',
+            title: 'Sisyphus’ Pebble: Not compelled, but carried on',
+            participants: '7 Artists',
+            venue: '',
+            date: '03. Feb. – 12. Feb.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '강요된 반복이 아닌 스스로 이어가는 행위로서의 예술적 실천을 조명하는 7인 그룹전입니다.',
+            krFull:
+              '《Sisyphus’ Pebble: Not compelled, but carried on》은 강요된 반복이 아닌 스스로 이어가는 행위로서의 예술적 실천을 조명하는 7인 그룹전입니다. 일상과 작업의 지속성 속에서 축적되는 미세한 변주와 태도를 살펴봅니다.',
+            enShort:
+              'A seven-artist group exhibition highlighting artistic practice not as a compelled repetition, but as a self-sustained act carried on through persistence and subtle variation.',
+            enFull:
+              'Sisyphus’ Pebble: Not compelled, but carried on is a seven-artist group exhibition highlighting artistic practice not as a compelled repetition, but as a self-sustained act carried on through persistence, contemplation, and subtle variation.',
+          },
+        ],
+      },
+      {
+        year: '2025',
+        items: [
+          {
+            id: 'news-2025-shared-values',
+            category: 'Group Show',
+            title: 'Shared Values',
+            participants: '4 Artists',
+            venue: 'Cian Museum of Art',
+            date: '05. Dec. 2025 – 22. Mar. 2026',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '시안미술관에서 열린 4인 기획전으로, 서로 다른 매체와 시선을 지닌 작가들이 공유하는 동시대적 가치와 감각을 모색했습니다.',
+            krFull:
+              '시안미술관(Cian Museum of Art)에서 열린 4인 기획전 《Shared Values》는 서로 다른 매체와 시선을 지닌 작가들이 공유하는 동시대적 가치와 조형적 감각을 모색하는 자리였습니다.',
+            enShort:
+              'A four-artist group exhibition at Cian Museum of Art exploring contemporary values and shared visual sensibilities across distinct artistic media.',
+            enFull:
+              'A four-artist group exhibition at Cian Museum of Art exploring contemporary values and shared visual sensibilities across distinct artistic media and spatial practices.',
+          },
+          {
+            id: 'news-2025-residue',
+            category: 'Solo Show',
+            title: 'Residue',
+            participants: 'Park Inseong',
+            venue: 'Namu Seoul',
+            date: '13. Sep. – 27. Oct.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '나무 서울(Namu Seoul)에서 개최된 개인전 《Residue》는 사라짐 이후에 남겨진 흔적과 잔여물, 그리고 그것이 품은 시간의 밀도를 다룹니다.',
+            krFull:
+              '나무 서울(Namu Seoul)에서 개최된 개인전 《Residue》는 사라짐 이후에 남겨진 흔적과 잔여물, 그리고 그것이 품은 시간의 밀도를 다룹니다. 물질의 표면 위에 퇴적된 기억과 빛의 잔상을 섬세하게 포착했습니다.',
+            enShort:
+              'Solo exhibition at Namu Seoul examining traces and remnants left behind after disappearance, focusing on the density of time embedded in material surfaces.',
+            enFull:
+              'Solo exhibition at Namu Seoul examining traces and remnants left behind after disappearance, focusing on the density of time and afterimages of light embedded in material surfaces.',
+          },
+        ],
+      },
+      {
+        year: '2024',
+        items: [
+          {
+            id: 'news-2024-pub',
+            category: 'Publication',
+            title: 'Becoming Embellishment',
+            participants: 'Park Inseong',
+            venue: 'Yoonsun Gallery',
+            date: 'Oct. 2024',
+            image: '',
+            imageLabel: 'Publication Cover · 16:10',
+            krShort:
+              '윤선갤러리에서 출간된 박인성 작가의 모노그래프 도록입니다. (300부 한정판, ISBN 979-11-977985-5-9)',
+            krFull:
+              '윤선갤러리에서 출간된 박인성 작가의 모노그래프 도록 《Becoming Embellishment》입니다. 서진석, 카리나 플라트(Carina Plath)의 평론이 수록되어 있으며 300부 한정판으로 제작되었습니다. (ISBN 979-11-977985-5-9)',
+            enShort:
+              'Monograph published by Yoonsun Gallery featuring essays by Seo Jinseok and Carina Plath. Edition of 300 copies (ISBN 979-11-977985-5-9).',
+            enFull:
+              'Monograph published by Yoonsun Gallery accompanying the solo exhibition Becoming Embellishment, featuring critical essays by Seo Jinseok and Carina Plath. Edition of 300 copies (ISBN 979-11-977985-5-9).',
+          },
+          {
+            id: 'news-2024-becoming',
+            category: 'Solo Show',
+            title: 'Becoming Embellishment',
+            participants: 'Park Inseong',
+            venue: 'Yoonsun Gallery',
+            date: '12. Oct. – 15. Dec.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '윤선갤러리에서 열린 개인전 《Becoming Embellishment》은 장식성과 본질, 표면과 깊이 사이의 경계를 새롭게 사유하는 신작을 선보였습니다.',
+            krFull:
+              '윤선갤러리에서 열린 개인전 《Becoming Embellishment》은 장식성과 본질, 표면과 깊이 사이의 경계를 새롭게 사유하는 신작을 선보였습니다. 회화와 오브제, 공간의 상호작용을 통해 시각적 층위를 확장했습니다.',
+            enShort:
+              'Solo exhibition at Yoonsun Gallery reconsidering the boundary between ornament and essence, surface and depth, through new paintings and spatial objects.',
+            enFull:
+              'Solo exhibition at Yoonsun Gallery reconsidering the boundary between ornament and essence, surface and depth, expanding visual layers through the interplay of painting, object, and space.',
+          },
+          {
+            id: 'news-2024-visic',
+            category: 'Group Show',
+            title: 'Vi-sic : Melody of Sight',
+            participants: 'Kim Hyun-Sik, Lee Yong-Baek, Lim Hyun-Hee, Park In-Seong',
+            venue: 'Yoonsun Gallery',
+            date: '08. Mar. – 19. May',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '김현식, 이용백, 임현희, 박인성 4인이 참여한 기획전으로, 시각적 리듬과 감각의 선율을 탐구했습니다.',
+            krFull:
+              '김현식, 이용백, 임현희, 박인성 4인이 참여한 기획전 《Vi-sic : Melody of Sight》는 시각적 리듬과 감각의 선율이 공간 안에서 교차하는 지점을 탐구했습니다.',
+            enShort:
+              'Group exhibition featuring Kim Hyun-Sik, Lee Yong-Baek, Lim Hyun-Hee, and Park In-Seong, exploring visual rhythm and the melody of sight.',
+            enFull:
+              'Group exhibition featuring Kim Hyun-Sik, Lee Yong-Baek, Lim Hyun-Hee, and Park In-Seong, exploring visual rhythm and the melody of sight within contemporary sculptural and painterly practices.',
+          },
+        ],
+      },
+      {
+        year: '2023',
+        items: [
+          {
+            id: 'news-2023-other-side',
+            category: 'Group Show',
+            title: 'The Other Side',
+            participants: '5 Artists',
+            venue: '',
+            date: '20. Nov. – 30. Dec.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '보이는 세계의 이면과 감각의 저편을 각자의 조형 언어로 풀어낸 5인 그룹전입니다.',
+            krFull:
+              '《The Other Side》는 보이는 세계의 이면과 감각의 저편을 각자의 조형 언어로 풀어낸 5인 그룹전입니다.',
+            enShort:
+              'A five-artist group exhibition exploring the reverse side of the visible world and alternative perceptual realms.',
+            enFull:
+              'A five-artist group exhibition exploring the reverse side of the visible world and alternative perceptual realms through diverse visual languages.',
+          },
+          {
+            id: 'news-2023-solgeo',
+            category: 'Solo Show',
+            title: 'Jenseits vom alten mond',
+            participants: 'Park Inseong',
+            venue: 'Solgeo Art Museum',
+            date: '13. May. – 30. Jul.',
+            image: '',
+            imageLabel: 'Exhibition View · 16:10',
+            krShort:
+              '경주 솔거미술관에서 개최된 개인전 《오래된 달 너머(Jenseits vom alten mond)》는 공간과 자연광, 시간의 흐름이 어우러지는 대규모 설치 및 평면 작업을 선보였습니다.',
+            krFull:
+              '경주 솔거미술관(Solgeo Art Museum)에서 개최된 개인전 《오래된 달 너머(Jenseits vom alten mond)》는 미술관의 건축적 공간과 자연광, 시간의 흐름이 어우러지는 대규모 설치 및 평면 작업을 선보였습니다.',
+            enShort:
+              'Solo exhibition at Solgeo Art Museum in Gyeongju presenting large-scale installations and works that engage with architectural space, natural light, and the passage of time.',
+            enFull:
+              'Solo exhibition at Solgeo Art Museum in Gyeongju presenting large-scale installations and painterly works that engage with architectural space, natural light, and the passage of time.',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 3. PROJECTS DATA (작품 및 전시 아카이브)
+     * =========================================================================
+     */
+    const PROJECTS_DATA = [
+      {
+        id: 'ill-call-you-you',
+        year: '2026',
+        title: 'I’ll call you "you"',
+        subtitle: 'Solo Exhibition · Yoonsun Gallery',
+        date: '06. Nov. – 20. Dec. 2026',
+        coverImage: '',
+        descriptionKr:
+          '윤선갤러리에서 열린 개인전 《너라고 부를게》는 AI를 단순한 도구가 아닌 협업 대상으로 바라보며, 자연·기술·인간이라는 세 가지 축을 중심으로 펼쳐지는 작업들을 선보입니다.',
+        descriptionEn:
+          'Held at Yoonsun Gallery, I’ll call you "You" approaches AI not merely as a tool, but as a creative collaborator, unfolding around the three axes of nature, technology, and humanity.',
+        works: [
+          { title: 'Installation View 01', meta: 'Yoonsun Gallery, 2026', image: '' },
+          { title: 'Installation View 02', meta: 'Yoonsun Gallery, 2026', image: '' },
+          { title: 'Untitled (Series I)', meta: 'Mixed media, dimensions variable, 2026', image: '' },
+          { title: 'Untitled (Series II)', meta: 'Mixed media, dimensions variable, 2026', image: '' },
+        ],
+      },
+      {
+        id: 'beta-earth-and-us',
+        year: '2026',
+        title: 'Beta Earth & us: 표면과 진동 사이',
+        subtitle: 'Two-person Exhibition · with Kim Joon',
+        date: '08. Sep. – 29. Sep. 2026',
+        coverImage: '',
+        descriptionKr:
+          '베타피직스(Betaphysics)와 인류세의 감각을 바탕으로, 빛을 머금은 작업과 한지 작업을 통해 물질의 표면과 진동 사이의 미세한 울림을 탐구한 프로젝트입니다.',
+        descriptionEn:
+          'Grounded in Betaphysics and post-Anthropocene sensibility, this project explores the subtle resonance between surface and vibration through luminous works and Hanji pieces.',
+        works: [
+          { title: 'Beta Earth & us — View 01', meta: 'Exhibition View, 2026', image: '' },
+          { title: 'Luminous Surface Study', meta: 'Light, Hanji, mixed media, 2026', image: '' },
+          { title: 'Hanji Piece Detail', meta: 'Hanji, pigment, 2026', image: '' },
+        ],
+      },
+      {
+        id: 'residue',
+        year: '2025',
+        title: 'Residue',
+        subtitle: 'Solo Exhibition · Namu Seoul',
+        date: '13. Sep. – 27. Oct. 2025',
+        coverImage: '',
+        descriptionKr:
+          '나무 서울에서 개최된 개인전 《Residue》는 사라짐 이후에 남겨진 흔적과 잔여물, 물질 위에 퇴적된 시간의 층위를 조명합니다.',
+        descriptionEn:
+          'Presented at Namu Seoul, Residue investigates traces and remnants left after disappearance, highlighting layers of time deposited upon material surfaces.',
+        works: [
+          { title: 'Residue — Installation View 01', meta: 'Namu Seoul, 2025', image: '' },
+          { title: 'Residue — Installation View 02', meta: 'Namu Seoul, 2025', image: '' },
+          { title: 'Residue Study 01', meta: 'Mixed media on panel, 2025', image: '' },
+        ],
+      },
+      {
+        id: 'becoming-embellishment',
+        year: '2024',
+        title: 'Becoming Embellishment',
+        subtitle: 'Solo Exhibition · Yoonsun Gallery',
+        date: '12. Oct. – 15. Dec. 2024',
+        coverImage: '',
+        descriptionKr:
+          '장식성과 본질, 표면과 깊이 사이의 경계를 탐구하며 동명의 모노그래프 도록 출간과 함께 윤선갤러리에서 선보인 개인전입니다.',
+        descriptionEn:
+          'A solo exhibition at Yoonsun Gallery examining the threshold between ornament and essence, accompanied by the monograph Becoming Embellishment.',
+        works: [
+          { title: 'Becoming Embellishment — View 01', meta: 'Yoonsun Gallery, 2024', image: '' },
+          { title: 'Becoming Embellishment — View 02', meta: 'Yoonsun Gallery, 2024', image: '' },
+          { title: 'Embellishment Study', meta: 'Mixed media, 2024', image: '' },
+          { title: 'Detail View', meta: 'Mixed media, 2024', image: '' },
+        ],
+      },
+      {
+        id: 'jenseits-vom-alten-mond',
+        year: '2023',
+        title: 'Jenseits vom alten mond',
+        subtitle: 'Solo Exhibition · Solgeo Art Museum',
+        date: '13. May. – 30. Jul. 2023',
+        coverImage: '',
+        descriptionKr:
+          '경주 솔거미술관의 건축적 공간과 자연광 속에서 시간과 기억의 너머를 사유한 개인전입니다.',
+        descriptionEn:
+          'A solo exhibition at Solgeo Art Museum in Gyeongju contemplating time and memory in dialogue with architecture and natural light.',
+        works: [
+          { title: 'Solgeo Art Museum — View 01', meta: 'Gyeongju, 2023', image: '' },
+          { title: 'Solgeo Art Museum — View 02', meta: 'Gyeongju, 2023', image: '' },
+          { title: 'Jenseits vom alten mond (Detail)', meta: 'Installation, 2023', image: '' },
+        ],
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 4. TEXTS BOARD DATA (게시판 형태의 평론 및 전시 서문 아카이브)
+     * - category: 'exhibition' (전시 서문) | 'critique' (평론)
+     * =========================================================================
+     */
+    const TEXTS_DATA = [
+      {
+        id: 'text-05',
+        no: 5,
+        year: '2026',
+        category: 'exhibition',
+        categoryLabel: '전시 서문',
+        title: 'I’ll call you "you" — 전시 서문',
+        author: 'Yoonsun Gallery',
+        languages: ['KR', 'EN'],
+        contentKr:
+          '윤선갤러리에서 열리는 박인성 작가의 개인전 《너라고 부를게(I’ll call you "you")》는 AI를 단순한 도구가 아닌 협업 대상으로 바라보며, 자연, 기술, 인간이라는 세 가지 축을 중심으로 펼쳐지는 전시입니다.\n\n[이곳에 전시 서문 전문을 자유롭게 입력해 주세요. 문단 구분은 줄바꿈(\\n\\n)으로 자동 반영됩니다.]',
+        contentEn:
+          'I’ll call you "You", a solo exhibition by Inseong Park at YOONSUN GALLERY, approaches AI not merely as a tool, but as a creative collaborator, unfolding around three axes: nature, technology, and humanity.\n\n[Insert the full English exhibition text here. Paragraph breaks are automatically rendered.]',
+      },
+      {
+        id: 'text-04',
+        no: 4,
+        year: '2026',
+        category: 'exhibition',
+        categoryLabel: '전시 서문',
+        title: 'Beta Earth & us: 표면과 진동 사이 — 전시 서문',
+        author: 'Curatorial Text',
+        languages: ['KR', 'EN'],
+        contentKr:
+          '인류세 이후의 감각과 물질성을 베타피직스(Betaphysics)적 시선으로 바라보는 2인전 《Beta Earth & us: 표면과 진동 사이》는 빛을 머금은 작업과 한지 작업, 그리고 사운드와 진동이 교차하는 감각의 장을 펼칩니다.\n\n[이곳에 전시 서문 전문을 입력해 주세요.]',
+        contentEn:
+          'Looking at post-Anthropocene sensibility and materiality through the lens of Betaphysics, Beta Earth & us unfolds a sensory field where luminous works, Hanji pieces, and acoustic vibrations intersect.\n\n[Insert the full English exhibition text here.]',
+      },
+      {
+        id: 'text-03',
+        no: 3,
+        year: '2025',
+        category: 'exhibition',
+        categoryLabel: '전시 서문',
+        title: 'Residue — 전시 서문',
+        author: 'Namu Seoul',
+        languages: ['KR', 'EN'],
+        contentKr:
+          '《Residue》는 사라짐 이후에도 여전히 공간과 물질의 표면에 남아 있는 흔적들, 그리고 그 잔여물이 호출하는 시간의 밀도에 관한 사유에서 출발합니다.\n\n[이곳에 전시 서문 전문을 입력해 주세요.]',
+        contentEn:
+          'Residue begins from a contemplation of traces that remain on material surfaces and within space after disappearance, and the density of time evoked by those remnants.\n\n[Insert the full English exhibition text here.]',
+      },
+      {
+        id: 'text-02',
+        no: 2,
+        year: '2024',
+        category: 'critique',
+        categoryLabel: '평론',
+        title: 'Becoming Embellishment — 평론 (Catalog Essays)',
+        author: 'Carina Plath, Seo Jinseok',
+        languages: ['KR', 'EN'],
+        contentKr:
+          '윤선갤러리 모노그래프 《Becoming Embellishment》(2024)에 수록된 서진석, 카리나 플라트(Carina Plath)의 평론 텍스트입니다.\n\n[이곳에 국문 평론 전문 또는 발췌문을 입력해 주세요.]',
+        contentEn:
+          'Critical essays by Carina Plath and Seo Jinseok published in the monograph Becoming Embellishment (Yoonsun Gallery, 2024).\n\n[Insert the full English critical essay or excerpt here.]',
+      },
+      {
+        id: 'text-01',
+        no: 1,
+        year: '2023',
+        category: 'exhibition',
+        categoryLabel: '전시 서문',
+        title: 'Jenseits vom alten mond — 전시 서문',
+        author: 'Solgeo Art Museum',
+        languages: ['KR', 'EN'],
+        contentKr:
+          '경주 솔거미술관에서 열린 개인전 《오래된 달 너머(Jenseits vom alten mond)》의 전시 서문입니다. 자연광과 건축, 그리고 작품의 표면이 만나는 지점에서 생성되는 사유의 공간을 다룹니다.\n\n[이곳에 전시 서문 전문을 입력해 주세요.]',
+        contentEn:
+          'Exhibition essay for the solo show Jenseits vom alten mond at Solgeo Art Museum, Gyeongju, reflecting on the contemplative space formed where natural light, architecture, and painterly surfaces meet.\n\n[Insert the full English exhibition text here.]',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 5. PUBLICATIONS DATA (출판물 및 도록)
+     * =========================================================================
+     */
+    const PUBLICATIONS_DATA = [
+      {
+        year: '2024',
+        title: 'Becoming Embellishment',
+        subtitle: 'Park Inseong Monograph',
+        image: '',
+        imageLabel: 'Book Cover · 3:4',
+        credits: [
+          { label: 'Published by', value: 'Yoonsun Gallery' },
+          { label: 'Publisher', value: 'Shin Haeyoung' },
+          { label: 'Curators', value: 'Paik Soonjin, Yoon Nawon' },
+          { label: 'Art Critics', value: 'Seo Jinseok, Carina Plath' },
+          { label: 'Translation', value: 'Kim Yoonkyung, George Fredrick Takis' },
+          { label: 'Design', value: 'Martianstory' },
+          { label: 'Print', value: 'KB factory' },
+          { label: 'Edition', value: '300 Copies' },
+          { label: 'ISBN', value: '979-11-977985-5-9' },
+        ],
+      },
+      {
+        year: '2023',
+        title: 'Jenseits vom alten mond',
+        subtitle: 'Solgeo Art Museum Exhibition Catalog',
+        image: '',
+        imageLabel: 'Book Cover · 3:4',
+        credits: [
+          { label: 'Published by', value: 'Solgeo Art Museum, Gyeongju' },
+          { label: 'Exhibition', value: 'Jenseits vom alten mond (13. May. – 30. Jul. 2023)' },
+          { label: 'Language', value: 'Korean / English' },
+          { label: 'Note', value: '[추가 서지 정보(페이지 수, ISBN 등)를 이곳에 입력할 수 있습니다]' },
+        ],
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 6. BIOGRAPHY DATA (작가 약력)
+     * =========================================================================
+     */
+    const BIOGRAPHY_DATA = {
+      soloExhibitions: [
+        { year: '2026', title: 'I’ll call you "you"', venue: 'Yoonsun Gallery, Daegu' },
+        { year: '2025', title: 'Residue', venue: 'Namu Seoul, Seoul' },
+        { year: '2024', title: 'Becoming Embellishment', venue: 'Yoonsun Gallery, Daegu' },
+        { year: '2023', title: 'Jenseits vom alten mond', venue: 'Solgeo Art Museum, Gyeongju' },
+      ],
+      groupExhibitions: [
+        { year: '2026', title: 'Beta Earth & us: 표면과 진동 사이', venue: 'Two-person show with Kim Joon' },
+        { year: '2026', title: 'The Excursion to Nanpi: Sublime of the Medium', venue: 'Guangdong Museum of Art, China' },
+        { year: '2026', title: 'Sisyphus’ Pebble: Not compelled, but carried on', venue: '7 Artists Group Show' },
+        { year: '2025', title: 'Shared Values', venue: 'Cian Museum of Art, Yeongcheon' },
+        { year: '2024', title: 'Vi-sic : Melody of Sight', venue: 'Yoonsun Gallery, Daegu' },
+        { year: '2023', title: 'The Other Side', venue: '5 Artists Group Show' },
+      ],
+    };
+
+    /**
+     * =========================================================================
+     * APPLICATION STATE & ROUTER
+     * =========================================================================
+     */
+    const state = {
+      currentView: 'home', // 'home' | 'project' | 'project-detail' | 'texts' | 'text-detail' | 'publication' | 'biography'
+      selectedProjectId: null,
+      selectedTextId: null,
+      textCategory: 'all', // 'all' | 'exhibition' | 'critique'
+      textSearch: '',
+      textLangView: 'both', // 'both' | 'kr' | 'en'
+      expandedNews: {}, // { [newsId + '_kr' | '_en']: boolean }
+    };
+
+    // Initialize Instagram links from config
+    function initLinks() {
+      const desktopIg = document.getElementById('desktop-instagram-link');
+      const mobileIg = document.getElementById('mobile-instagram-link');
+      if (desktopIg) desktopIg.href = SITE_CONFIG.instagramUrl;
+      if (mobileIg) mobileIg.href = SITE_CONFIG.instagramUrl;
+    }
+
+    // Mobile drawer toggle
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const nextState = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+      if (nextState) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        iconHamburger.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        iconHamburger.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Update active state in sidebar & mobile nav
+    function updateNavActiveState() {
+      const activeSection =
+        state.currentView === 'project-detail'
+          ? 'project'
+          : state.currentView === 'text-detail'
+          ? 'texts'
+          : state.currentView;
+
+      document.querySelectorAll('.desktop-nav-link, .mobile-nav-link').forEach((el) => {
+        const navKey = el.getAttribute('data-nav');
+        if (navKey === activeSection) {
+          el.classList.remove('text-muted');
+          el.classList.add('text-ink', 'font-medium');
+        } else {
+          el.classList.remove('text-ink', 'font-medium');
+          el.classList.add('text-muted');
+        }
+      });
+    }
+
+    // SPA Navigation
+    function navigateTo(view, id = null) {
+      state.currentView = view;
+      if (view === 'project-detail') state.selectedProjectId = id;
+      if (view === 'text-detail') {
+        state.selectedTextId = id;
+        state.textLangView = 'both';
+      }
+      updateNavActiveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Helper: Render Image or Clean Architectural Placeholder
+    function renderMediaBox(imageSrc, aspectClass, labelText, onClickAttr = '') {
+      if (imageSrc) {
+        return `
+          <div class="${aspectClass} w-full bg-surface overflow-hidden border border-hairline ${
+          onClickAttr ? 'cursor-zoom-in' : ''
+        }" ${onClickAttr}>
+            <img src="${imageSrc}" alt="${labelText}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.015]" />
+          </div>
+        `;
+      }
+      return `
+        <div class="placeholder-frame ${aspectClass} w-full flex flex-col items-center justify-center text-center px-4 ${
+        onClickAttr ? 'cursor-zoom-in hover:border-ink/30 transition-colors' : ''
+      }" ${onClickAttr}>
+          <span class="text-[11px] tracking-[0.14em] uppercase text-muted/80">${labelText}</span>
+        </div>
+      `;
+    }
+
+    // Toggle [자세히] / [More] on Home feed
+    function toggleNewsExpand(id, lang) {
+      const key = `${id}_${lang}`;
+      state.expandedNews[key] = !state.expandedNews[key];
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 1: HOME (Chronological News & Exhibition Feed)
+     * =========================================================================
+     */
+    function renderHome() {
+      return `
+        <div class="view-fade space-y-20">
+          ${NEWS_DATA.map(
+            (group) => `
+            <section>
+              <h2 class="text-xs font-medium tracking-[0.18em] text-muted uppercase pb-3 border-b border-hairline mb-10">
+                ${group.year}
+              </h2>
+
+              <div class="space-y-16">
+                ${group.items
+                  .map((item) => {
+                    const krExpanded = !!state.expandedNews[`${item.id}_kr`];
+                    const enExpanded = !!state.expandedNews[`${item.id}_en`];
+                    const metaParts = [item.participants, item.venue, item.date].filter(Boolean);
+
+                    return `
+                    <article class="space-y-5">
+                      <!-- Header Meta -->
+                      <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.1em] uppercase text-muted">
+                          <span class="text-ink font-medium">[${item.category}]</span>
+                          <span>${metaParts.join(' &nbsp;|&nbsp; ')}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-normal tracking-tight text-ink">
+                          ${item.title}
+                        </h3>
+                      </div>
+
+                      <!-- Exhibition Visual Placeholder -->
+                      ${renderMediaBox(item.image, 'aspect-[16/10]', item.imageLabel)}
+
+                      <!-- Bilingual Excerpts with Expandable Toggles -->
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1 text-[13.5px] leading-[1.8] text-ink/90">
+                        <div>
+                          <p>${krExpanded ? item.krFull : item.krShort}</p>
+                          <button
+                            onclick="toggleNewsExpand('${item.id}', 'kr')"
+                            class="mt-2 text-xs text-muted hover:text-ink transition-colors tracking-wide"
+                          >
+                            ${krExpanded ? '[접기]' : '[자세히]'}
+                          </button>
+                        </div>
+
+                        <div class="text-ink/80">
+                          <p>${enExpanded ? item.enFull : item.enShort}</p>
+                          <button
+                            onclick="toggleNewsExpand('${item.id}', 'en')"
+                            class="mt-2 text-xs text-muted hover:text-ink transition-colors tracking-wide"
+                          >
+                            ${enExpanded ? '[Less]' : '[More]'}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                  })
+                  .join('')}
+              </div>
+            </section>
+          `
+          ).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 2: PROJECT (2-Column Gallery Grid) & PROJECT DETAIL
+     * =========================================================================
+     */
+    function renderProjects() {
+      return `
+        <div class="view-fade">
+          <div class="pb-4 border-b border-hairline mb-10 flex items-baseline justify-between">
+            <h1 class="text-xs font-medium tracking-[0.18em] uppercase text-muted">PROJECT</h1>
+            <span class="text-xs text-muted">${PROJECTS_DATA.length} Selected</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12">
+            ${PROJECTS_DATA.map(
+              (proj) => `
+              <article
+                onclick="navigateTo('project-detail', '${proj.id}')"
+                class="group cursor-pointer space-y-3.5"
+              >
+                ${renderMediaBox(proj.coverImage, 'aspect-[4/3]', `${proj.title} · 4:3`)}
+                <div class="space-y-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h2 class="text-[15px] font-normal text-ink group-hover:opacity-60 transition-opacity">
+                      ${proj.title}
+                    </h2>
+                    <span class="text-xs text-muted shrink-0">${proj.year}</span>
+                  </div>
+                  <p class="text-xs text-muted">${proj.subtitle}</p>
+                </div>
+              </article>
+            `
+            ).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjectDetail() {
+      const proj = PROJECTS_DATA.find((p) => p.id === state.selectedProjectId) || PROJECTS_DATA[0];
+
+      return `
+        <div class="view-fade space-y-10">
+          <!-- Back Link -->
+          <div>
+            <button
+              onclick="navigateTo('project')"
+              class="inline-flex items-center gap-1.5 text-xs tracking-[0.08em] uppercase text-muted hover:text-ink transition-colors"
+            >
+              <span>←</span>
+              <span>Back to Projects</span>
+            </button>
+          </div>
+
+          <!-- Project Header -->
+          <header class="space-y-3 pb-8 border-b border-hairline">
+            <p class="text-xs tracking-[0.12em] uppercase text-muted">${proj.subtitle} &nbsp;|&nbsp; ${proj.date}</p>
+            <h1 class="text-2xl sm:text-3xl font-normal tracking-tight text-ink">${proj.title}</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 text-[13.5px] leading-[1.8] text-ink/90">
+              <p>${proj.descriptionKr}</p>
+              <p class="text-ink/80">${proj.descriptionEn}</p>
+            </div>
+          </header>
+
+          <!-- Artwork Gallery Grid with Lightbox -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            ${proj.works
+              .map(
+                (work, idx) => `
+              <figure class="space-y-2.5">
+                ${renderMediaBox(
+                  work.image,
+                  'aspect-[4/3]',
+                  `${work.title} · Click to Zoom`,
+                  `onclick="openLightbox('${proj.id}', ${idx})"`
+                )}
+                <figcaption class="flex flex-col text-xs">
+                  <span class="text-ink">${work.title}</span>
+                  <span class="text-muted mt-0.5">${work.meta}</span>
+                </figcaption>
+              </figure>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Lightbox Functions
+    function openLightbox(projectId, workIdx) {
+      const proj = PROJECTS_DATA.find((p) => p.id === projectId);
+      if (!proj || !proj.works[workIdx]) return;
+      const work = proj.works[workIdx];
+
+      const modal = document.getElementById('lightbox-modal');
+      const media = document.getElementById('lightbox-media');
+      const caption = document.getElementById('lightbox-caption');
+
+      if (work.image) {
+        media.innerHTML = `<img src="${work.image}" alt="${work.title}" class="max-h-[75vh] max-w-full object-contain border border-hairline" />`;
+      } else {
+        media.innerHTML = `
+          <div class="placeholder-frame w-full max-w-2xl aspect-[4/3] flex flex-col items-center justify-center p-8">
+            <span class="text-xs tracking-[0.16em] uppercase text-muted">${work.title}</span>
+            <span class="text-[11px] text-muted/70 mt-2">실제 작품 이미지를 연결하면 고해상도로 확대 표시됩니다.</span>
+          </div>
+        `;
+      }
+
+      caption.innerHTML = `<span class="text-ink font-medium">${work.title}</span> &nbsp;—&nbsp; <span>${work.meta}</span>`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event, force = false) {
+      if (!force && event && event.target.id !== 'lightbox-modal') return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 3: TEXTS (Minimalist Bulletin Board / 게시판 형태) & READING VIEW
+     * =========================================================================
+     */
+    function setTextCategory(cat) {
+      state.textCategory = cat;
+      render();
+    }
+
+    function handleTextSearch(val) {
+      state.textSearch = val;
+      renderTextsTableOnly();
+    }
+
+    function getFilteredTexts() {
+      const q = state.textSearch.trim().toLowerCase();
+      return TEXTS_DATA.filter((post) => {
+        const matchCat = state.textCategory === 'all' || post.category === state.textCategory;
+        const matchQuery =
+          !q ||
+          post.title.toLowerCase().includes(q) ||
+          post.author.toLowerCase().includes(q) ||
+          post.year.includes(q);
+        return matchCat && matchQuery;
+      });
+    }
+
+    function buildTextsRowsHtml(posts) {
+      if (posts.length === 0) {
+        return `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-xs text-muted">
+              검색 결과가 없습니다.
+            </td>
+          </tr>
+        `;
+      }
+
+      return posts
+        .map(
+          (post) => `
+        <tr
+          onclick="navigateTo('text-detail', '${post.id}')"
+          class="border-b border-hairline hover:bg-surface transition-colors cursor-pointer group"
+        >
+          <td class="py-4 pr-3 text-xs text-muted w-12 hidden sm:table-cell">${post.no}</td>
+          <td class="py-4 pr-4 text-xs text-muted w-16">${post.year}</td>
+          <td class="py-4 pr-4">
+            <div class="text-[14px] text-ink group-hover:opacity-60 transition-opacity">
+              ${post.title}
+            </div>
+            <div class="text-[11px] text-muted mt-1 sm:hidden">
+              ${post.author} · ${post.languages.join('/')}
+            </div>
+          </td>
+          <td class="py-4 pr-4 text-xs text-muted hidden sm:table-cell">${post.author}</td>
+          <td class="py-4 text-right text-[11px] tracking-wider text-muted hidden sm:table-cell w-20">
+            ${post.languages.join(' / ')}
+          </td>
+        </tr>
+      `
+        )
+        .join('');
+    }
+
+    function renderTextsTableOnly() {
+      const tbody = document.getElementById('texts-board-tbody');
+      if (tbody) {
+        tbody.innerHTML = buildTextsRowsHtml(getFilteredTexts());
+      }
+    }
+
+    function renderTextsBoard() {
+      const filtered = getFilteredTexts();
+      const categories = [
+        { key: 'all', label: '전체 All' },
+        { key: 'exhibition', label: '전시 서문 Exhibition' },
+        { key: 'critique', label: '평론 Critique' },
+      ];
+
+      return `
+        <div class="view-fade">
+          <div class="pb-4 border-b border-hairline mb-8 flex items-baseline justify-between">
+            <h1 class="text-xs font-medium tracking-[0.18em] uppercase text-muted">TEXTS</h1>
+            <span class="text-xs text-muted">Total ${TEXTS_DATA.length}</span>
+          </div>
+
+          <!-- Top Filter & Search Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories
+                .map(
+                  (c) => `
+                <button
+                  onclick="setTextCategory('${c.key}')"
+                  class="px-3 py-1.5 text-xs rounded-sm border transition-colors ${
+                    state.textCategory === c.key
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-hairline text-muted hover:border-ink/40 hover:text-ink'
+                  }"
+                >
+                  ${c.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="relative w-full sm:w-56">
+              <input
+                type="text"
+                value="${state.textSearch}"
+                oninput="handleTextSearch(this.value)"
+                placeholder="제목, 필자, 연도 검색..."
+                class="w-full text-xs bg-white border border-hairline rounded-sm px-3 py-2 text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Minimalist Bulletin Board Table -->
+          <div class="w-full overflow-x-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-y border-ink/20 text-[11px] tracking-[0.08em] uppercase text-muted">
+                  <th class="py-3 pr-3 font-normal w-12 hidden sm:table-cell">No.</th>
+                  <th class="py-3 pr-4 font-normal w-16">연도</th>
+                  <th class="py-3 pr-4 font-normal">제목</th>
+                  <th class="py-3 pr-4 font-normal hidden sm:table-cell">필자</th>
+                  <th class="py-3 font-normal text-right hidden sm:table-cell w-20">언어</th>
+                </tr>
+              </thead>
+              <tbody id="texts-board-tbody">
+                ${buildTextsRowsHtml(filtered)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function setTextLangView(mode) {
+      state.textLangView = mode;
+      render();
+    }
+
+    function renderTextDetail() {
+      const idx = TEXTS_DATA.findIndex((t) => t.id === state.selectedTextId);
+      const post = TEXTS_DATA[idx] || TEXTS_DATA[0];
+      const prevPost = idx > 0 ? TEXTS_DATA[idx - 1] : null;
+      const nextPost = idx >= 0 && idx < TEXTS_DATA.length - 1 ? TEXTS_DATA[idx + 1] : null;
+
+      const formatParagraphs = (str) =>
+        str
+          .split('\n\n')
+          .map((p) => `<p class="mb-5 last:mb-0">${p}</p>`)
+          .join('');
+
+      return `
+        <div class="view-fade max-w-3xl">
+          <!-- Top Back Navigation -->
+          <div class="mb-8">
+            <button
+              onclick="navigateTo('texts')"
+              class="inline-flex items-center gap-1.5 text-xs tracking-[0.08em] uppercase text-muted hover:text-ink transition-colors"
+            >
+              <span>←</span>
+              <span>목록으로 (List)</span>
+            </button>
+          </div>
+
+          <!-- Post Header & Metadata -->
+          <header class="pb-6 border-b border-hairline space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span class="text-ink font-medium">${post.categoryLabel}</span>
+              <span>·</span>
+              <span>${post.year}</span>
+              <span>·</span>
+              <span>${post.author}</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-normal tracking-tight text-ink leading-snug">
+              ${post.title}
+            </h1>
+
+            <!-- Language Toggle Tabs -->
+            <div class="pt-3 flex items-center gap-2">
+              ${[
+                { key: 'both', label: 'KR + EN' },
+                { key: 'kr', label: '한국어' },
+                { key: 'en', label: 'English' },
+              ]
+                .map(
+                  (tab) => `
+                <button
+                  onclick="setTextLangView('${tab.key}')"
+                  class="px-2.5 py-1 text-[11px] tracking-wider rounded-sm border transition-colors ${
+                    state.textLangView === tab.key
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-hairline text-muted hover:text-ink'
+                  }"
+                >
+                  ${tab.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </header>
+
+          <!-- Distraction-Free Reading Body -->
+          <article class="py-10 space-y-12 text-[14.5px] leading-[1.9] text-ink/90">
+            ${
+              state.textLangView === 'both' || state.textLangView === 'kr'
+                ? `<div>${formatParagraphs(post.contentKr)}</div>`
+                : ''
+            }
+            ${
+              state.textLangView === 'both'
+                ? `<hr class="border-hairline" />`
+                : ''
+            }
+            ${
+              state.textLangView === 'both' || state.textLangView === 'en'
+                ? `<div class="text-ink/80">${formatParagraphs(post.contentEn)}</div>`
+                : ''
+            }
+          </article>
+
+          <!-- Previous / Next Post Navigation -->
+          <nav class="pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs">
+            <div>
+              ${
+                prevPost
+                  ? `<button onclick="navigateTo('text-detail', '${prevPost.id}')" class="text-muted hover:text-ink transition-colors text-left">
+                      <span class="block text-[10px] uppercase tracking-wider mb-0.5">이전 글 Prev</span>
+                      <span class="text-ink">${prevPost.title}</span>
+                    </button>`
+                  : `<span class="text-muted/40">이전 글이 없습니다</span>`
+              }
+            </div>
+
+            <div class="sm:text-right">
+              ${
+                nextPost
+                  ? `<button onclick="navigateTo('text-detail', '${nextPost.id}')" class="text-muted hover:text-ink transition-colors sm:text-right">
+                      <span class="block text-[10px] uppercase tracking-wider mb-0.5">다음 글 Next</span>
+                      <span class="text-ink">${nextPost.title}</span>
+                    </button>`
+                  : `<span class="text-muted/40">다음 글이 없습니다</span>`
+              }
+            </div>
+          </nav>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 4: PUBLICATION
+     * =========================================================================
+     */
+    function renderPublications() {
+      return `
+        <div class="view-fade">
+          <div class="pb-4 border-b border-hairline mb-12">
+            <h1 class="text-xs font-medium tracking-[0.18em] uppercase text-muted">PUBLICATION</h1>
+          </div>
+
+          <div class="space-y-20">
+            ${PUBLICATIONS_DATA.map(
+              (pub) => `
+              <article class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+                <div class="md:col-span-5">
+                  ${renderMediaBox(pub.image, 'aspect-[3/4]', pub.imageLabel)}
+                </div>
+
+                <div class="md:col-span-7 space-y-6">
+                  <div class="space-y-1.5 pb-5 border-b border-hairline">
+                    <span class="text-xs text-muted tracking-wider">${pub.year}</span>
+                    <h2 class="text-xl font-normal text-ink">${pub.title}</h2>
+                    <p class="text-xs text-muted">${pub.subtitle}</p>
+                  </div>
+
+                  <dl class="space-y-2.5 text-[13px]">
+                    ${pub.credits
+                      .map(
+                        (c) => `
+                      <div class="grid grid-cols-12 gap-2">
+                        <dt class="col-span-4 text-muted">${c.label}</dt>
+                        <dd class="col-span-8 text-ink/90">${c.value}</dd>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </dl>
+                </div>
+              </article>
+            `
+            ).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * VIEW 5: BIOGRAPHY
+     * =========================================================================
+     */
+    function renderBiography() {
+      return `
+        <div class="view-fade max-w-3xl space-y-14">
+          <!-- Artist Name Header -->
+          <header class="pb-6 border-b border-hairline">
+            <h1 class="text-xl sm:text-2xl font-normal tracking-tight text-ink">
+              ${SITE_CONFIG.artistNameKr}
+              <span class="text-muted font-light mx-2">|</span>
+              Park Inseong
+              <span class="text-muted font-light text-base ml-1.5">(${SITE_CONFIG.artistNameHanja})</span>
+            </h1>
+          </header>
+
+          <!-- Selected Solo Exhibitions -->
+          <section class="space-y-5">
+            <h2 class="text-xs font-medium tracking-[0.16em] uppercase text-muted">
+              Selected Solo Exhibitions
+            </h2>
+            <ul class="space-y-3 text-[13.5px]">
+              ${BIOGRAPHY_DATA.soloExhibitions
+                .map(
+                  (ex) => `
+                <li class="grid grid-cols-12 gap-3 leading-relaxed">
+                  <span class="col-span-2 sm:col-span-1 text-muted">${ex.year}</span>
+                  <span class="col-span-10 sm:col-span-11 text-ink">
+                    ${ex.title}<span class="text-muted">, ${ex.venue}</span>
+                  </span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </section>
+
+          <!-- Selected Group Exhibitions -->
+          <section class="space-y-5">
+            <h2 class="text-xs font-medium tracking-[0.16em] uppercase text-muted">
+              Selected Group Exhibitions
+            </h2>
+            <ul class="space-y-3 text-[13.5px]">
+              ${BIOGRAPHY_DATA.groupExhibitions
+                .map(
+                  (ex) => `
+                <li class="grid grid-cols-12 gap-3 leading-relaxed">
+                  <span class="col-span-2 sm:col-span-1 text-muted">${ex.year}</span>
+                  <span class="col-span-10 sm:col-span-11 text-ink">
+                    ${ex.title}<span class="text-muted">, ${ex.venue}</span>
+                  </span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </section>
+
+          <!-- Representation & Contact -->
+          <section class="pt-6 border-t border-hairline space-y-4">
+            <h2 class="text-xs font-medium tracking-[0.16em] uppercase text-muted">
+              Representation &amp; Contact
+            </h2>
+            <div class="space-y-1.5 text-[13.5px] text-ink/90">
+              <p>${SITE_CONFIG.gallery}</p>
+              <p>
+                <a
+                  href="mailto:${SITE_CONFIG.email}"
+                  class="text-muted hover:text-ink transition-colors underline underline-offset-4 decoration-hairline"
+                >
+                  ${SITE_CONFIG.email}
+                </a>
+              </p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * MAIN RENDER DISPATCHER
+     * =========================================================================
+     */
+    function render() {
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      switch (state.currentView) {
+        case 'project':
+          container.innerHTML = renderProjects();
+          break;
+        case 'project-detail':
+          container.innerHTML = renderProjectDetail();
+          break;
+        case 'texts':
+          container.innerHTML = renderTextsBoard();
+          break;
+        case 'text-detail':
+          container.innerHTML = renderTextDetail();
+          break;
+        case 'publication':
+          container.innerHTML = renderPublications();
+          break;
+        case 'biography':
+          container.innerHTML = renderBiography();
+          break;
+        case 'home':
+        default:
+          container.innerHTML = renderHome();
+          break;
+      }
+    }
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox(null, true);
+    });
+
+    // Initial boot
+    window.addEventListener('DOMContentLoaded', () => {
+      initLinks();
+      updateNavActiveState();
+      render();
+    });
+  </script>
+</body>
+</html>
