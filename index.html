@@ -7,7 +7,7 @@
   <meta name="description" content="Park Inseong (박인성) — Contemporary Visual Artist Portfolio: Projects, Exhibition Views, Videos, Critical Texts, Publications, and Biography." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -216,6 +216,18 @@
     }
 
     .slider-stage { position: relative; background: var(--surface-alt); border: 1px solid var(--border); }
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; line-height: 1;
+      transition: background var(--transition), color var(--transition);
+    }
+    .slider-arrow:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .slider-arrow.prev { left: 14px; }
+    .slider-arrow.next { right: 14px; }
     .slider-stage .media-frame { aspect-ratio: 16 / 10; border: none; }
     .slider-stage .media-frame img { object-fit: contain; background: #f5f5f3; }
     .slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
@@ -282,6 +294,14 @@
     .reader-body p { margin-bottom: 1.35em; word-break: keep-all; }
     .reader-body h3 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 600; margin: 2.2em 0 0.9em; color: var(--ink); }
     .reader-body .essay-bullet { padding-left: 16px; border-left: 2px solid var(--border-strong); margin-bottom: 1.1em; }
+    .align-left { text-align: left; }
+    .align-center { text-align: center; }
+    .align-right { text-align: right; }
+    .align-justify { text-align: justify; text-justify: inter-word; }
+    .para-indent { text-indent: 1.6em; }
+    .para-block-indent { padding-left: 1.8em; }
+    .reader-body strong { font-weight: 700; color: var(--ink); }
+    .reader-body em { font-style: italic; }
     .reader-footnotes { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-strong); font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.7; color: var(--ink-secondary); }
     .reader-footnotes p { margin-bottom: 8px; }
     .reader-notice { background: var(--surface); border: 1px solid var(--border); padding: 28px 24px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.75; }
@@ -304,6 +324,23 @@
     .bio-contact { font-size: 0.88rem; color: var(--ink-secondary); display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
     .bio-contact a { text-decoration: underline; text-underline-offset: 3px; }
     .bio-edu { list-style: none; font-size: 0.9rem; color: #2c2c2c; display: flex; flex-direction: column; gap: 5px; }
+    .bio-intro {
+      margin-top: 26px;
+      padding: 22px 0 22px 20px;
+      border-left: 2px solid var(--ink);
+      max-width: 740px;
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: #262626;
+    }
+    .bio-intro p { margin-bottom: 1em; word-break: keep-all; }
+    .bio-intro p:last-child { margin-bottom: 0; }
+    .bio-contact-icon {
+      display: inline-flex; align-items: center; color: var(--ink-secondary);
+      transition: color var(--transition);
+    }
+    .bio-contact-icon:hover { color: var(--ink); }
+    .bio-contact-icon svg { width: 17px; height: 17px; }
     .bio-section { margin-bottom: 38px; }
     .bio-section-title { font-size: 0.92rem; font-weight: 600; letter-spacing: 0.05em; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--ink); }
     .bio-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.89rem; }
@@ -411,7 +448,7 @@
   <header class="mobile-header">
     <a href="#home" class="brand-title" data-nav="home">PARK INSEONG</a>
     <div class="mobile-actions">
-      <a href="https://www.instagram.com/inseongpark_art/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+      <a href="https://www.instagram.com/inseongpark_art/" target="_blank" rel="noopener noreferrer" data-instagram-link aria-label="Instagram" title="Instagram" class="social-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -443,13 +480,12 @@
           <ul class="nav-list" id="desktopNavList"></ul>
         </nav>
         <div class="social-row">
-          <a href="https://www.instagram.com/inseongpark_art/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram @inseongpark_art">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <a href="https://www.instagram.com/inseongpark_art/" target="_blank" rel="noopener noreferrer" class="social-link" data-instagram-link aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:19px; height:19px;">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg>
-            <span>@inseongpark_art</span>
           </a>
         </div>
       </div>
@@ -507,7 +543,8 @@
     "instagramHandle": "@inseongpark_art",
     "instagramUrl": "https://www.instagram.com/inseongpark_art/",
     "copyright": "©2020- Inseong Park.",
-    "copyrightNotice": "All artworks, images, and texts are protected by copyright. Unauthorized reproduction or redistribution is prohibited."
+    "copyrightNotice": "All artworks, images, and texts are protected by copyright. Unauthorized reproduction or redistribution is prohibited.",
+    "_archiveExhMigrated": true
   },
   "homeFeed": [
     {
@@ -550,7 +587,8 @@
       "textFile_kr": "texts/home/2026_excursion_to_nanpi_kr.txt",
       "textFile_en": "texts/home/2026_excursion_to_nanpi_en.txt",
       "text_kr": "중국 광저우 광동미술관에서 열린 한·중 현대미술가 16인 기획전 《남피지유(南皮之遊)》. 회화, 조각, 설치, 영상을 통해 디지털 시대 동아시아 매체의 정신성을 조망합니다.",
-      "text_en": "Group exhibition of 16 contemporary artists from Korea and China at Guangdong Museum of Art, Guangzhou, exploring media sensibility and East Asian artistic subjectivity in the digital age."
+      "text_en": "Group exhibition of 16 contemporary artists from Korea and China at Guangdong Museum of Art, Guangzhou, exploring media sensibility and East Asian artistic subjectivity in the digital age.",
+      "linkedExhibitionId": "2026-excursion-to-nanpi"
     },
     {
       "id": "home-2026-sisyphus",
@@ -563,7 +601,8 @@
       "textFile_kr": "texts/home/2026_sisyphus_pebble_kr.txt",
       "textFile_en": "texts/home/2026_sisyphus_pebble_en.txt",
       "text_kr": "대구 우손갤러리에서 열린 7인 기획전 《시지프스의 돌멩이》. 오랜 시간 축적된 실험과 시행착오 속에서 형성된 작업의 밀도를 조명합니다.",
-      "text_en": "Group exhibition of 7 artists at Wooson Gallery, Daegu, highlighting practices built through sustained experimentation and accumulation."
+      "text_en": "Group exhibition of 7 artists at Wooson Gallery, Daegu, highlighting practices built through sustained experimentation and accumulation.",
+      "linkedExhibitionId": "2026-sisyphus-pebble"
     },
     {
       "id": "home-2025-shared-values",
@@ -576,7 +615,8 @@
       "textFile_kr": "texts/home/2025_shared_values_kr.txt",
       "textFile_en": "texts/home/2025_shared_values_en.txt",
       "text_kr": "영천 시안미술관에서 열린 4인 기획전 《공유된 가치》. 미술관 소장품과 전시 기록이 시간 속에서 새로운 문맥을 형성하는 과정을 다룹니다.",
-      "text_en": "Group exhibition of 4 artists at Cian Art Museum, Yeongcheon, examining how artworks accumulate context and meaning over time within museum archives."
+      "text_en": "Group exhibition of 4 artists at Cian Art Museum, Yeongcheon, examining how artworks accumulate context and meaning over time within museum archives.",
+      "linkedExhibitionId": "2025-shared-values"
     },
     {
       "id": "home-2025-residue",
@@ -634,7 +674,8 @@
       "textFile_en": "texts/home/2024_visic_en.txt",
       "text_kr": "대구 윤선갤러리 4인전 《VIㆍSIC》. 이용백(李庸白, 1966-), 김현식(金玄植, 1965-), 임현희(任賢希, 1980-), 박인성(朴寅成, 1985-) 참여. 시각예술과 음악의 공명을 주제로 한 전시입니다.",
       "text_en": "Four-artist exhibition at Yoonsun Gallery, Daegu featuring Lee Yong-baek (1966-), Kim Hyun-sik (1965-), Lim Hyun-hee (1980-), and Park In-seong (朴寅成, 1985-), exploring resonance between visual art and music.",
-      "linkedEssayId": "2024-lee-jinmyeong-visic"
+      "linkedEssayId": "2024-lee-jinmyeong-visic",
+      "linkedExhibitionId": "2024-visic"
     },
     {
       "id": "home-2023-otherside",
@@ -647,7 +688,8 @@
       "textFile_kr": "texts/home/2023_the_other_side_kr.txt",
       "textFile_en": "texts/home/2023_the_other_side_en.txt",
       "text_kr": "대구 어울아트센터 기획전 《너머(The Other Side)》. 5인의 작가가 보이는 표면 너머의 실재와 재현 방식을 탐구했습니다.",
-      "text_en": "Five-artist exhibition at Eoul Art Center, Daegu, examining modes of representation and reality beyond visible surfaces."
+      "text_en": "Five-artist exhibition at Eoul Art Center, Daegu, examining modes of representation and reality beyond visible surfaces.",
+      "linkedExhibitionId": "2023-the-other-side"
     },
     {
       "id": "home-2023-moon",
@@ -663,6 +705,274 @@
       "text_en": "Solo exhibition at Solgeo Art Museum, Gyeongju, investigating human documentary culture and shifting modes of recording across past and present.",
       "linkedEssayId": "2023-lee-jinmyeong-moon",
       "linkedExhibitionId": "2023-jenseits-vom-alten-mond"
+    },
+    {
+      "id": "home-2022-fantasy",
+      "year": "2022",
+      "tag": "[Solo Show]",
+      "title": "환상 속의 그대 (You: in the fantasy)",
+      "meta": "Park Inseong | Artspace Link, Busan",
+      "date": "07. Oct. - 30. Oct.",
+      "image": "images/home/2022_you_in_the_fantasy.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "부산 아트스페이스 링크에서 열린 박인성 개인전 《환상 속의 그대》. 현실에서 비롯된 장면 위에 관람자의 기억과 감정이 개입하며 변주되는 이미지의 층위를 선보였습니다.",
+      "text_en": "Solo exhibition 'You: in the fantasy' at Artspace Link, Busan, exploring how photographic imagery shifts between reality and the viewer's memory and perception.",
+      "linkedExhibitionId": "2022-you-in-the-fantasy"
+    },
+    {
+      "id": "home-2022-abstraktes",
+      "year": "2022",
+      "tag": "[Solo Show]",
+      "title": "Abstraktes Foto",
+      "meta": "Park Inseong | Inyoung Gallery, Seoul",
+      "date": "15. Mar. - 28. Mar.",
+      "image": "images/home/2022_abstraktes_foto.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "서울 인영 갤러리에서 열린 박인성 개인전 《Abstraktes Foto》. 구체적인 사진적 대상에서 출발해 추상적 감각과 표면의 깊이로 확장되는 작업을 선보였습니다.",
+      "text_en": "Solo exhibition 'Abstract Photo (Abstraktes Foto)' at Inyoung Gallery, Seoul, extending photographic imagery toward abstract surface and depth.",
+      "linkedExhibitionId": "2022-abstraktes-foto"
+    },
+    {
+      "id": "home-2022-witches",
+      "year": "2022",
+      "tag": "[Group Show]",
+      "title": "집회를 벗어난 마녀들 (Witches escaping the march)",
+      "meta": "Cian Art Museum, Yeongcheon",
+      "date": "19. Nov. - 31. Dec.",
+      "image": "images/home/2022_witches_escaping_the_march.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "영천 시안미술관 기획전 《집회를 벗어난 마녀들》 참여.",
+      "text_en": "Group exhibition 'Witches escaping the march' at Cian Art Museum, Yeongcheon.",
+      "linkedExhibitionId": "2022-witches-escaping-the-march"
+    },
+    {
+      "id": "home-2022-minus",
+      "year": "2022",
+      "tag": "[Group Show]",
+      "title": "Minus",
+      "meta": "Yoonsun Gallery, Daegu",
+      "date": "",
+      "image": "images/home/2022_minus.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구 윤선갤러리 기획전 《Minus》 참여.",
+      "text_en": "Group exhibition 'Minus' at Yoonsun Gallery, Daegu.",
+      "linkedExhibitionId": "2022-minus"
+    },
+    {
+      "id": "home-2022-residency-cian",
+      "year": "2022",
+      "tag": "[Residency]",
+      "title": "시안미술관 레지던시 입주작가",
+      "meta": "Cian Art Museum, Yeongcheon",
+      "date": "",
+      "image": "images/home/2022_cian_residency.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "영천 시안미술관 레지던시 입주작가로 참여했습니다.",
+      "text_en": "Participated as an Artist-in-Residence at Cian Art Museum, Yeongcheon.",
+      "linkedExhibitionId": "2022-cian-residency"
+    },
+    {
+      "id": "home-2021-hidden-surface",
+      "year": "2021",
+      "tag": "[Solo Show]",
+      "title": "Hidden Surface",
+      "meta": "Park Inseong | Hidden Space, Daegu",
+      "date": "",
+      "image": "images/home/2021_hidden_surface.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구 히든 스페이스에서 열린 박인성 개인전 《Hidden Surface》. 이미지의 내용보다 표면 자체와 가려진 층위에 주목하며, 레진과 빛의 반사를 통한 느린 관람의 시간을 탐구했습니다.",
+      "text_en": "Solo exhibition 'Hidden Surface' at Hidden Space, Daegu, focusing on the photographic surface itself and concealed visual layers.",
+      "linkedEssayId": "2021-lee-jinmyeong-hidden",
+      "linkedExhibitionId": "2021-hidden-surface"
+    },
+    {
+      "id": "home-2021-dummies",
+      "year": "2021",
+      "tag": "[Group Show]",
+      "title": "Dummies",
+      "meta": "Pil Seung Sa, Seoul",
+      "date": "",
+      "image": "images/home/2021_dummies.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "서울 필승사에서 열린 기획전 《Dummies》 참여.",
+      "text_en": "Group exhibition 'Dummies' at Pil Seung Sa, Seoul.",
+      "linkedExhibitionId": "2021-dummies"
+    },
+    {
+      "id": "home-2021-grant",
+      "year": "2021",
+      "tag": "[Selection]",
+      "title": "경력예술인활동지원 선정",
+      "meta": "대구문화예술진흥원 | Daegu",
+      "date": "",
+      "image": "images/home/2021_career_artist_support.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구문화예술진흥원 '경력예술인활동지원' 사업에 선정되었습니다.",
+      "text_en": "Selected for Career Artist Activity Support by the Daegu Culture and Arts Promotion Agency."
+    },
+    {
+      "id": "home-2020-live-forever",
+      "year": "2020",
+      "tag": "[Solo Show]",
+      "title": "삶이여 있는 그대로 영원하라 (Live forever as it is)",
+      "meta": "Park Inseong | Daegu Arts Center (올해의 청년작가)",
+      "date": "16. Jul. - 22. Aug.",
+      "image": "images/home/2020_live_forever_as_it_is.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구문화예술회관 '2020 올해의 청년작가' 선정 개인전 《삶이여 있는 그대로 영원하라》. 사진의 사실성에서 구조와 표면으로 확장되는 조형 실험을 선보였습니다.",
+      "text_en": "Solo exhibition 'Live forever as it is' at Daegu Arts Center as a recipient of the 2020 Young Artist of the Year award.",
+      "linkedEssayId": "2020-moon-hyejin",
+      "linkedExhibitionId": "2020-live-forever-as-it-is"
+    },
+    {
+      "id": "home-2020-hope-drawing",
+      "year": "2020",
+      "tag": "[Group Show]",
+      "title": "희망 드로잉 프로젝트",
+      "meta": "Daegu Art Museum, Daegu",
+      "date": "16. Jun. - 13. Sep.",
+      "image": "images/home/2020_hope_drawing_project.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구미술관 《희망 드로잉 프로젝트》 참여.",
+      "text_en": "Participated in the Drawing Project at Daegu Art Museum, Daegu.",
+      "linkedExhibitionId": "2020-hope-drawing-project"
+    },
+    {
+      "id": "home-2020-crossed-eyes",
+      "year": "2020",
+      "tag": "[Group Show]",
+      "title": "교차된 시선 (Crossed Eyes)",
+      "meta": "Daegu Art Factory, Daegu",
+      "date": "",
+      "image": "images/home/2020_crossed_eyes.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구예술발전소 기획전 《교차된 시선》 참여.",
+      "text_en": "Group exhibition 'Crossed Eyes' at Daegu Art Factory, Daegu.",
+      "linkedExhibitionId": "2020-crossed-eyes"
+    },
+    {
+      "id": "home-2019-floated-doc",
+      "year": "2019",
+      "tag": "[Solo Show]",
+      "title": "Floated Documentary",
+      "meta": "Park Inseong | Eul Gallery, Daegu",
+      "date": "",
+      "image": "images/home/2019_floated_documentary.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구 을 갤러리에서 열린 박인성 개인전 《Floated Documentary》. 아날로그 필름의 물리성과 디지털 변환의 교차점에서 고정되지 않고 부유하는 기록(다큐멘터리)의 속성을 탐구했습니다.",
+      "text_en": "Solo exhibition 'Floated Documentary' at Eul Gallery, Daegu, examining the physicality of analog film and the fluid nature of documentary records across analog and digital media.",
+      "linkedEssayId": "2019-shin-boseul",
+      "linkedExhibitionId": "2019-floated-documentary"
+    },
+    {
+      "id": "home-2019-roadshow",
+      "year": "2019",
+      "tag": "[Group Show]",
+      "title": "로드쇼: 상하이에서 충칭까지 (Road Show: From Shanghai to Chongqing)",
+      "meta": "Total Museum of Art / Shanghai Korean Cultural Center, Shanghai",
+      "date": "",
+      "image": "images/home/2019_road_show_shanghai.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "토탈미술관과 주상하이한국문화원이 주최한 《로드쇼: 상하이에서 충칭까지》 참여.",
+      "text_en": "Group exhibition 'Road Show: From Shanghai to Chongqing' organized by Total Museum of Art and Shanghai Korean Cultural Center.",
+      "linkedExhibitionId": "2019-road-show-shanghai"
+    },
+    {
+      "id": "home-2019-gimhae",
+      "year": "2019",
+      "tag": "[Group Show]",
+      "title": "김해 비엔날레 국제 미술제",
+      "meta": "Gimhae Arts Center, Gimhae",
+      "date": "",
+      "image": "images/home/2019_gimhae_biennale.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "김해문화의전당에서 열린 《김해 비엔날레 국제 미술제》 참여.",
+      "text_en": "Participated in the Gimhae Biennale International Art Festival at Gimhae Arts Center, Gimhae.",
+      "linkedExhibitionId": "2019-gimhae-biennale"
+    },
+    {
+      "id": "home-2019-residency-daf",
+      "year": "2019",
+      "tag": "[Residency]",
+      "title": "대구 예술 발전소 장기 입주작가",
+      "meta": "Daegu Art Factory, Daegu",
+      "date": "",
+      "image": "images/home/2019_daegu_art_factory.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "대구예술발전소 장기 입주작가로 활동했습니다.",
+      "text_en": "Participated as a long-term resident artist at Daegu Art Factory, Daegu.",
+      "linkedExhibitionId": "2019-daegu-art-factory"
+    },
+    {
+      "id": "home-2018-motion-art",
+      "year": "2018",
+      "tag": "[Group Show]",
+      "title": "Motion Art Film Awards Festival",
+      "meta": "Selected Artist | Schwert, Germany",
+      "date": "",
+      "image": "images/home/2018_motion_art_festival.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "독일 슈베어트에서 열린 《Motion Art 필름 수상 페스티벌》 선정 작가로 참여했습니다.",
+      "text_en": "Participated as a selected artist at the Motion Art Film Awards Festival in Schwert, Germany.",
+      "linkedExhibitionId": "2018-motion-art-festival"
+    },
+    {
+      "id": "home-2017-das-ist-plural",
+      "year": "2017",
+      "tag": "[Solo Show]",
+      "title": "Das ist Plural",
+      "meta": "Park Inseong | Edel Extra, Nuremberg, Germany",
+      "date": "",
+      "image": "images/home/2017_das_ist_plural.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "독일 뉘른베르크 Edel Extra에서 열린 첫 개인전 《Das ist Plural》. 하나의 이미지 안에 공존하는 복수의 시간과 시선, 다층적 해석의 가능성을 탐구했습니다.",
+      "text_en": "First solo exhibition in Germany, 'Das ist Plural' at Edel Extra, Nuremberg, exploring the multiplicity of time, perspective, and interpretation within a single image.",
+      "linkedExhibitionId": "2017-das-ist-plural"
+    },
+    {
+      "id": "home-2017-uturn",
+      "year": "2017",
+      "tag": "[Group Show]",
+      "title": "U-Turn",
+      "meta": "Borgo Ensemble, Nuremberg, Germany",
+      "date": "",
+      "image": "images/home/2017_uturn.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "독일 뉘른베르크 Borgo Ensemble에서 열린 기획전 《U-Turn》 참여.",
+      "text_en": "Group exhibition 'U-Turn' at Borgo Ensemble, Nuremberg, Germany.",
+      "linkedExhibitionId": "2017-uturn"
+    },
+    {
+      "id": "home-2017-hyperstition",
+      "year": "2017",
+      "tag": "[Group Show]",
+      "title": "Hyperstition",
+      "meta": "Lite Haus Projektraum, Berlin, Germany",
+      "date": "",
+      "image": "images/home/2017_hyperstition.jpg",
+      "textFile_kr": "",
+      "textFile_en": "",
+      "text_kr": "독일 베를린 Lite Haus Projektraum에서 열린 기획전 《Hyperstition》 참여.",
+      "text_en": "Group exhibition 'Hyperstition' at Lite Haus Projektraum, Berlin, Germany.",
+      "linkedExhibitionId": "2017-hyperstition"
     }
   ],
   "projects": [
@@ -877,7 +1187,11 @@
         "en": "texts/2026-kim-gahyun_en.txt",
         "de": "texts/2026-kim-gahyun_de.txt"
       },
-      "bodies": {}
+      "bodies": {
+        "kr": "[가운데] 케이든: “좋아. 왜 여기 왔는지 말해봐”\n새 미: “사실 나는 20년 동안 당신을 따라 다녔어요. 당신을 따라다니면서 당신에 대한 모든 것을 배웠어요 날 캐스팅하면 당신이 진짜 어떤 사람인지 보여줄게요.”\n케이든: “오케이. 당신이 그 역을 맡아.“\n[오른쪽] 영화 《시네도키,1) 뉴욕》(Synecdoche, New York, 2008) 中\n\n**기록, 타자성**\n\n찰리 카우프먼(Charlie Kaufman)의 영화《시네도키, 뉴욕》(Synecdoche, New York, 2008)에서 연극 연출 가 케이든 코타드는 자신의 삶을 무대 위에 재현하려는 거대한 프로젝트를 진행한다. 현실과 연극의 경 계가 점차 흐려지는 가운데, 케이든의 역할을 맡겠다고 나타난 새미 바너선은 자신이 지난 20년 동안 그를 지켜보았다고 말한다. 케이든은 자신조차 미처 의식하지 못했던 삶의 순간들을 기억하는 새미를 마주한다. 자신의 삶을 직접 살아온 사람과 그 삶을 오랫동안 관찰해 온 사람 중 누가 케이든을 더 잘 알고 있는 것일까. 영화는 이 질문에 명확한 답을 제시하지 않지만, 한 인간의 삶을 이해하는 데 자신의 기억만이 유일한 근거가 되는 것은 아님을 보여 준다.\n\n나는 2025년부터 인공지능을 창작 과정에 본격적으로 끌어들인 박인성의 작업을 살펴보며 이 장면이 떠 올랐고 이 접점은 그의 작품을 이해하는 흥미로운 출발점이 되었다. 케이든과 박인성은 모두 생경한 상 황을 마주하는데, 자신에 관한 기억과 기록을 잘 통제할 수 있다고 여겼던 당사자가 외부의 존재가 제 시하는 자신의 모습과 마주하게 되는 것이다. 박인성의 작업에서 AI는 이처럼 자신을 낯설게 바라보는 계기를 제공한다.\n박인성은 14여 년에 걸쳐 구글 드라이브에 저장해 놓은 사진과 자료를 AI(제미나이)와의 대화에 활용한 다. 작가에 따르면 AI는 그의 시각적 취향을 상당히 정확하게 파악했으며 때로는 그가 기억하지 못하는 과거까지 발굴해서 낯선 이미지와 이야기를 제안했다고 한다. <너라고 부를게> 시리즈는 자신의 감정과 판단을 AI에게 전달하고, AI가 축적된 자료를 바탕으로 이미지를 제안하면 최종적으로 작가는‘미학적 필터링’을 한다. 그래서 이번 작품들은 과거의 작가가 현재의 작가에게 AI를 통해 창작의 메시지를 보 내는 작업이며, 서사의 시작과 끝은 모두 작가에게 있다.\n\n**통제와 우연, 선택과 발생**\n《너라고 부를게》를 설명하려면 이전 작업을 돌아볼 필요가 있다. 이는 AI를 선택함이 새로운 기술에 대한 일시적 호기심이 아니라 작가가 지속해 온 탐구를 확장하는 과정에서 이루어졌기 때문이다. 박인성의 작업에서 기록은 오랫동안 중요한 위치를 차지해 왔다. 초기의 필름을 활용한 작업에서 그는 사진이 포착한 장면을 단순히 재현하기보다, 장면이 기록되고 이미지로 변환되는 과정에 개입하여 의도 적으로 물리적 지표를 화면에 드러냈다. 관객들은 보고 있는 것이 손의 제스처인지, 광학적 흔적인지,\n\n필름의 손상인지, 디지털 변환 과정의 노이즈인지 혼선이 오고, 색과 얼룩, 번짐, 중첩 때문에 얼핏 보면 추상표현주의나 앵포르멜 계열의 회화를 연상했다.\n바로 그 모호함이 작품의 힘이었다. 작품 앞에서는“이 흔적은 누가 만든 것인가? 작가인가, 재료인가, 카메라인가, 빛인가, 스캐너인가, 디지털 처리인가?”라는 질문이 끊임없이 생긴다. 단순히 사진과 회화 의 경계를 허무는 작업이라기보다 저자성의 위치를 계속 흔드는 작업이었다. 작가는 이미 AI 사용 이전 부터 빛의 노출, 필름의 물성, 잘라내기와 재결합 등‘내가 결정하지 않은 이미지’를 받아들여 왔고 무 엇을 선택하고 어디까지 우연을 허용할 것인지, 통제와 비통제 사이의 모호함을 결정하는 것이 작업의 중요한 과정이었다.\n이렇게 보면 제미나이가 작가의 축적된 자료를 보고 이미지를 생성하는 일은 기존 작업과 완전히 단절 된 사건이 아니라 오히려 이전부터 존재했던 작업 방법이 새로운 매체로 이동한 것에 가깝다.\n이미지가 인간의 손을 완전히 벗어나지도, 인간의 손에 완전히 종속되지도 않은 상태. 나는 이 점이 박 인성 작업의 일관된 축이라고 생각한다.\n\n**너'라고 부르는 일, 그리고 실수의 가능성**\n박인성이 붙인 전시 제목 《너라고 부를게》는 인간과 AI 사이에 새로운 관계를 맺으려는 의지를 보여준다. 일반적으로 이미지 생성형 AI는 사용자의 명령에 따라 결과물을 도출하는 일을 한다. 원하는 구도와 색채, 분위기를 상세히 입력하고, 조건에 정확히 부합할 때까지 수정과 평가를 반복하는 식이다. 그러나 박인성은 작업실 대담에서 자신의 프롬프트는 길거나 구체적이지는 않다고 밝혔다. 그는 이미지의 세부 조건을 미리 확정하는 대신, 감정이나 분위기를 짧게 전달한다. 이후 생성된 이미지를 보고 다시 자신의 감상을 덧붙이고, 그 이미지가 불러일으킨 감각을 바탕으로 다음 결과물을 요청한다. 특히 주목할 만한 것은 의미를 규정하기 어려운 추상적 형상을 요구하는 방식이다. 예를 들자면 화면 위에 '아무런 뜻이 없는 덩어리'를 만들어 달라고 지시하는 식이다. 의미를 배제해 달라는 이 역설적인 요구는 AI에게 매우 모호한 과제이다. AI는 언어와 이미지 사이의 통계적 확률을 기반으로 결과를 구현하지만, 작가는 그 관계가 명확히 떨어지지 않는 맹점을 의도적으로 남겨둔다.\n작가는 이러한 불확실성이 인공지능의 실수를 유도하고, 그 실수에서 예상하지 못한 자연스러움이 나타날 수 있다고 설명한다. 이는 우연성을 창작에 도입하려는 시도로 읽을 수 있다. 물론 여기서 AI가 실제로 혼란이나 고민을 겪는다고 의인화할 필요는 없다. 작가가 언급한 '혼란'은 기계의 내면적 상태가 아니라, 명령어와 결과물 사이의 예측 가능성을 낮추려는 의도적인 전략에 가깝다.\n\n작가는 AI가 제시한 여러 결과 가운데 무엇을 선택하고 어떻게 수정할 것인지 명령하고, 생성된 장면에 서 사물을 제거하도록 요구하고, 때로는 기존 결과를 거의 그대로 받아들이기도 한다. 이러한 관계는 완 전한 통제도, 무조건적인 신뢰도 아니다. 작가는 이미지의 모든 세부를 직접 결정하지 않으면서도, 작품 이 향하는 방향과 최종적인 구성에 대한 책임을 유지한다. 따라서《너라고 부를게》라는 제목은 온전히 통제할 수 없는 기술을 하나의 '상대'로 인정하고,‘미학적 필터링’을 통해 창작 과정 안으로 포용하려 는 유연한 태도라고 생각한다.\n\n**무게를 잃어버린 금속과 회화의 표면**\n박인성의 이번 연작에서 AI의 개입만큼 중요한 것은 생성된 이미지가 다시 물질적인 회화로 옮겨지는 과정이다. 그의 화면은 디지털 이미지를 출력한 상태에서 끝나지 않고, 한지와 캔버스, 에폭시 레진과 금속성 도료가 여러 층을 이루며, 이미지와 물질이 서로 다른 시간과 질감을 갖도록 구성된다.\n작가는 한지에 사진이나 생성 이미지를 출력하고, 이를 캔버스 위에 결합한다. 이때 캔버스에 미리 그려 둔 선들은 한지 아래에서 희미하게 드러난다. 화면 위에는 현재의 이미지가 놓여 있지만, 그 아래에는 과거가 남아 있는 셈이다. 한지의 얇고 질긴 성질은 이미지의 인쇄와 겹침을 허하고 전통 회화의 배접\n \n방식은 디지털 이미지의 물질적 깊이를 득한다. 그 위에 더해지는 레진은 액체에서 고체로 굳어가는 중간 단계 즈음 캔버스를 세워 중력에 따라 표면이 흘러내리고 접히도록 한다. 그 결과 화면에는 구겨진 천이나 얇은 금속판을 연상시키는 주름이 만들어진다. 이 형태는 작가가 모든 부분을 직접 조각한 결과라기보다, 재료의 점성과 경화 시간, 중력이 함께 만들어 낸 결과다. 여기서 AI 이미지의 생성과 레진의 물리적 변형은 서로 다른 방식으로 작가의 통제를 벗어난다. AI는 작가가 완전히 예측할 수 없는 이미지를 제시하고, 레진은 굳어가는 과정에서 예상하지 못한 형태를 남긴다. 하나는 이미지 생성 과정에서, 다른 하나는 물질의 변화 과정에서 발생하는 불확실성이다. 박인성은 이 두 종류의 우연을 하나의 화면 안에 담아낸다.\n특히 금속을 연상시키는 표면은 그의 작업을 이해하는 중요한 단서다. 화면에 붙은 형상들은 주조된 철이나 구리, 금과 은의 광택을 지닌 것처럼 보인다. 그러나 실제로 금속의 무게를 갖지 않는다. 작가는 이러한 상태를 디지털 시대에 물질이 자신의 무게를 잃고 표면의 이미지로 남는 현상과 연결한다.\n이 설명은 흥미롭지만, 동시에 역설적이다. 디지털 시대의 탈물질화를 표현하기 위해 작가는 오히려 물질을 반복해서 붓고, 굳히고, 붙이고, 도색한다. 디지털 이미지는 캔버스나 프레임같은 물리적 지지체 없이 유통될 수 있지만, 박인성의 작품은 관객 앞에서 분명한 두께와 질감을 지닌 사물로 존재한다.\n금속처럼 보이는 표면은 실제 금속이 아니지만, 그렇다고 비물질적인 환영(幻影)도 아니다.\n이 지점에서 물질과 이미지가 서로의 성질을 흉내 내고 교환하는 상태를 보여준다. 무거워 보이지만 가벼운 표면, 평평한 사진이지만 깊이를 지닌 화면, 기계가 생성했지만 인간의 손을 거쳐 완성된 형상은 하나의 작품 안에서 서로 다른 감각을 전한다.\n\n**너를 통해 나를 안다.**\n박인성의 실험은 회화에만 머물지 않는다. 그는 AI와 함께 구성한 시놉시스를 소설로 확장하고, 그 내용을 원고지 위에 손글씨로 옮기는 작업도 전개한다. 작가의 설명에 따르면 이 이야기에는 과거 그가 실제로 머물렀던 장소나 실존 인물의 이름이 등장하는데, 이때 작가는 개인정보와 관련된 부분을 직접 지우거나 가리는 방식으로 개입한다. 원고지는 작가의 신체와 문장이 직접 연결되어 있다는 인상을 주는 아날로그적 기록 매체다. 그러나 그 위에 적힌 글은 인간과 AI의 상호작용을 거쳐 탄생했다. 손글씨라는 외형은 지극히 개인적인 고백처럼 보이지만, 텍스트의 이면에는 AI의 데이터 큐레이션이 자리 잡고 있는 것이다.\n자료를 축적하고, 이를 선별해 AI에게 전달하며, 생성된 결과를 수정해 다시 물질적 형태로 옮기는 주체는 분명 작가 자신이다. 그러나 결과물의 모든 세부를 작가가 온전히 통제하고 결정하는 것은 아니다. 이러한 불확실성이야말로 작품을 해석하는 주요한 지점이다. 작가는 AI가 자신의 취향을 잘 알고 있다고 말하지만, 그 믿음은 작업 과정에서 끊임없이 시험대에 오른다. AI가 내놓은 결과를 수용하거나 거절하는 매 순간, 작가는 자신의 진짜 취향이 무엇인지 역으로 되묻고 확인하게 된다. 즉, AI는 작가의 정체성을 대신 규정해 주는 존재라기보다, 작가 자신의 판단을 외부자의 시선으로 바라보도록 돕는 거울 같은 매개가 된다.\n영화 《시네도키, 뉴욕》의 새미와 케이든을 다시 떠올려 보자. 새미가 케이든을 오랫동안 관찰했다는 사실이 곧 케이든의 삶을 완벽히 이해한다는 방증이 될 수는 없다. 타인을 잘 안다고 믿는 것과 그 사람의 삶을 직접 살아내는 것은 전혀 다른 세계선이다. 마찬가지로 AI가 박인성의 취향과 과거 기록을 바탕으로 이미지를 생성해 낸다 한들, 그 기록 안에 스며든 생생한 경험 자체를 소유할 수는 없다. 그러나 경험을 지닌 자(인간)와 경험의 기록을 재조합하는 체계(AI) 사이에 존재하는 이 간극은 창작의 한계가 아니라 새로운 가능성으로 작동한다. 그 틈새가 있기에 기존의 기억이나 상상력만으로는 도달할 수 없었던 미지의 이미지가 나올 수 있다. 박인성은 이 간극에서 파생되는 오류와 우연, 낯선 조합들을 거부하지 않는다. 오히려 이를 기꺼이 수용하며 한지와 레진, 금속성 표면을 지닌 물질적인 회화로 옮긴다.\n \n그의 이번 작업에서 AI는 오랫동안 축적해 온 사진과 기록을 낯선 방식으로 읽고, 이를 현재의 감각과 물질 속에서 재구성하는 역할을 한다. 한때 카메라 렌즈가 포착했던 순간은 데이터로 남고, 그 데이터는 다시 생성 이미지로 변형되며, 마침내 회화의 캔버스 표면에 자리 잡는다. 이처럼 기록은 단순히 과거를 박제하는 것이 아니라 끊임없이 다른 모습으로 귀환한다. 작가는 자신이 이미 잘 알고 있다고 믿었던 과거를 AI라는 타자의 응답을 통해 새롭게 다시 바라보게 된다.\n그의 회화에서 우리가 마주하는 것은 새로운 기술과 만난 과거의 기억이 현재의 화면 위에 남긴 물질적 흔적이다.\n---\n*1 ) Synecdoch e( 시 네 도 키 ) 는 ‘ 부분으 로 전체 를 가리 키 거 나 , 전체 로 부분을 가리 키 는 표 현 ’ 으 로 우 리 말로 는 제 유 법 이 라 고 한 다 .*",
+        "en": "Caden Cotard: Good. Tell me why you're here.\nSammy Barnathan: Well, I've been... I've been following you for twenty years. So I knew about this audition because I follow you. And I've learned everything about you by following you. So hire me. And you'll see who you truly are.\nCaden Cotard: Okay. You got the part.\n\n[오른쪽] *Excerpt from the film Synecdoche,1  New York (2008)\n\n**Record, Otherness**\nIn Charlie Kaufman’s film Synecdoche, New York (2008), theater director Caden Cotard embarks on an ambitious project to recreate his own life onstage. As the boundary between reality and theater gradually blurs, a man named Sammy Barnathan comes forward to play Caden, claiming that he has been watching Caden for the past twenty years. Through Sammy, Caden encounters a witness who remembers moments from Caden’s life that Caden himself never consciously registered. Who truly knows Caden better: the man who has lived his life or the one who has spent years observing it? The film offers no clear answer, yet it suggests that memory alone cannot be the sole foundation for fully understanding a human being.\nThis scene came to mind as I looked at the work of Inseong Park, who since 2025 has drawn artificial intelligence squarely into his creation, and the connection has proved an intriguing point of departure for understanding his practice. Both Caden and Inseong Park\n\nfind themselves on disorienting ground. Each assumes he can control the memories and records of his own life, only to confront a version of himself reflected back by an external entity. In Inseong Park’s practice, AI becomes the medium through which this estranged encounter with the self takes place.\nInseong Park draws on photographs and other materials accumulated in his Google Drive over the course of some fourteen years, bringing them into dialogue with an AI system (Gemini). According to the artist, the AI captured his visual sensibility with remarkable accuracy and at times unearthed forgotten aspects of his past, proposing images and narratives that felt foreign to him. In the series I’ll Call You “You”!, Inseong Park communicates his emotions and judgments to the AI, which generates images from the accumulated archive. The artist then applies a final layer of “aesthetic filtering.” The works thus become a medium through which the artist’s past self-communicates creatively with his present self via AI, while authorship of the narrative remains with the artist, from its inception to its final form.\n\n**Command and Contingency, Selection and Occurrence**\nTo understand I’ll Call You “You”!, it is necessary to look back at Inseong Park’s earlier work. His turn to AI was not driven by a passing curiosity about new technology, but emerged from an ongoing inquiry that the technology allowed him to extend.\nIn his early film-based works, Inseong Park did more than reproduce the scenes captured by a camera. He intervened in the very process through which a scene is recorded and transformed into an image, deliberately bringing its material traces to the surface. Viewers were left unsure whether they were seeing the gesture of a hand, an optical trace, damage to the film, or noise introduced through digital conversion. Through their use of color, stains, smears, and overlapping layers, the works initially evoked Abstract Expressionism or Art Informel.\nIt was precisely this ambiguity that gave the works their force. Before them, a question arises without end: Who made this mark? The artist, the material, the camera, the light, the scanner, the digital process? Rather than simply dissolving the boundary between photography and painting, the works constantly destabilized where authorship resides. Long before AI became part of his practice, Inseong Park made room for images “he had not determined himself,” allowing them to emerge through the exposure of\n \nlight, the material properties of film, and the cutting and rejoining of its physical surface. Deciding which images to retain and how much room to give chance—in other words, negotiating the uncertain boundary between control and its absence—was an essential part of his process.\nSeen in this light, Gemini’s generation of images from the artist’s accumulated materials is not an event wholly severed from his earlier work. It is closer to a method that already existed, transposed into a new medium.\nAn image that neither escapes the human hand entirely nor remains wholly subject to its control: this, I believe, is the enduring thread that runs through Inseong Park’s work.\n\n**Addressing This as “You,” and the Room for Mistakes**\nThe exhibition title Inseong Park has chosen, I’ll Call You “You”!, signals his desire to forge a new kind of relationship between humans and AI. Image-generating AI typically operates on command: users specify a composition, color palette, and atmosphere in detail, then repeatedly revise and evaluate the results until they align precisely with their intentions. By contrast, the artist explained during a studio talk that his prompts are neither lengthy nor specific. Rather than predetermining the details of an image, he conveys a feeling or atmosphere in just a few words. He then examines the generated image, responds to it in turn, and prompts the AI to produce another image based on the impressions the previous one has left him with. Particularly noteworthy is his way of requesting abstract forms whose meaning resists definition. A typical instruction asks for \"a lump with no meaning whatsoever\" to be made on the screen. This paradoxical demand to exclude meaning poses an extremely ambiguous task for the AI. The system realizes its results on the basis of statistical probabilities between language and image, but the artist purposefully preserves a blind spot at which that link fails to settle into clarity.\nInseong Park explains that such uncertainty can lead the AI to produce errors, out of which an unforeseen sense of naturalness may emerge. This can be understood as an attempt to introduce contingency into the creative process. There is, of course, no need to anthropomorphize the AI by imagining it as an entity that genuinely experiences confusion or struggles with doubt. The “confusion” the artist mentions is less an interior state of the machine than a deliberate strategy to lower the predictability between command and outcome.\n \nFrom the array of outcomes the AI offers, Inseong Park commands which to take and how to alter them, demands that certain objects be erased from a generated scene, and on occasion accepts an existing result almost as it stands. This relationship is neither total control nor unconditional trust. Without dictating every detail of an image, the artist retains control over the work’s overall direction and final composition. In this sense, I read the title I’ll Call You “You”! as expressing a flexible stance toward AI: one that recognizes an uncontrollable technology as a kind of “counterpart” and incorporates its contributions into the creative process through “aesthetic filtering.”\n\n**Metal That Has Lost Its Weight, and the Surface of Painting**\nIn Inseong Park’s present series, no less important than the intervention of AI is the process by which the generated image is carried back into material painting. His works do not end with the digital printout. Instead, layers of hanji paper and canvas, epoxy resin and metallic paint accumulate on the surface, bringing image and matter together while preserving their distinct temporalities and textures.\nThe artist prints photographs or AI-generated images onto hanji paper and attaches it to the canvas, allowing lines drawn earlier on the canvas to glimmer faintly through the paper. The present image occupies the surface, while traces of the past linger beneath it. Hanji’s thin yet resilient nature makes it well suited to printing and layering images, while the traditional Korean technique of baejeop—mounting paper by adhering layers together—gives the digital image a tangible material depth. Over this, resin is applied, and when it has hardened partway between liquid and solid, the canvas is raised upright, letting the surface run and fold according to gravity. The result is a set of wrinkles reminiscent of crumpled cloth or thin sheets of metal. These forms are less the product of the artist sculpting every part by hand than a joint outcome of the material's viscosity, its curing time, and gravity. In this, AI image generation and the resin's physical transformation escape the artist's command by separate routes. AI generates images that he cannot fully predict, while the hardening resin leaves behind forms he had not anticipated. The first uncertainty arises in the making of the image; the second, in the transformation of matter. In his work, Inseong Park brings these two forms of chance together within a single picture.\nAbove all, the metallic character of the surface is central to Inseong Park’s practice.\n \nThe forms attached to the picture plane seem to possess the sheen of cast iron or copper, gold or silver, yet they carry none of metal’s actual weight. He ties this state to the digital era’s phenomenon whereby matter sheds its weight and persists solely as a surface image. This\texplanation\tis\tcompelling,\tbut\talso\tparadoxical.\tTo\texpress\tthe dematerialization of the digital age, the artist repeatedly pours, hardens, affixes, and paints matter. A digital image can circulate without a physical support such as canvas or frame, yet his works stand before the viewer as objects with unmistakable thickness and texture. A digital image can circulate independently of any physical support, such as a canvas or frame, yet Inseong Park’s works confront the viewer as tangible objects,\nunmistakable in their thickness and texture.\nThe metal-like surface is not made of actual metal, yet neither is it an immaterial illusion. Here, matter and image mimic one another, taking on and exchanging each other’s properties. Heavy in appearance yet light in reality; flat yet imbued with depth; generated by a machine yet finished by human hands—these contrasting qualities converge in a single work, producing a heterogeneous sensory experience.\n\n**Knowing Myself by Way of You.**\nInseong Park’s experiments extend beyond painting. He develops a synopsis co-written with AI into a short story, then transcribes the text by hand onto wongoji, traditional Korean manuscript paper. According to the artist, the narrative includes places where he once lived and the names of real people. He intervenes to erase or obscure any details that might reveal personal information. Wongoji, an analog medium of inscription, seems to establish a direct connection between the artist’s body and the sentences he writes. Yet the words on the page emerge from an exchange between human and machine. The handwriting evokes the intimacy of a deeply personal confession, while behind the text lies the AI’s curation of data.\nThe artist is clearly the one who assembles the archive, sifts through its contents, and presents them to the AI, then revises the generated output and translates it back into material form. Yet he does not exercise complete control over, or determine every detail of, the finished work. It is precisely this uncertainty that lies at the heart of the work’s interpretation. Inseong Park says that the AI knows his tastes well, yet this belief is continually tested through the process of making. Each time he accepts or rejects an AI-\n \ngenerated result, he is prompted to ask what his own taste truly is and to reaffirm it. That is to say, the AI is less an entity that defines the artist's identity on his behalf than a mirror-like medium that helps him regard his own judgments through an outsider's eyes.\nLet us return to Sammy and Caden in Synecdoche, New York. Sammy’s years of observing Caden do not guarantee that he fully understands Caden’s life. To believe one knows another person well and to experience that person’s life firsthand are two entirely different things. Likewise, even when AI generates images based on Inseong Park’s tastes and past records, it cannot possess the lived experience that gives those records their depth. Yet the gap between the one who lives through these experiences—the human—and the system that reassembles their traces—the AI—becomes an opening for creative possibility rather than a limitation. It is through this interstice that images emerge which neither memory nor imagination alone could have reached. Inseong Park does not reject the errors, chance occurrences, or unfamiliar combinations that arise from this gap. He embraces them readily, carrying them over into painting that is material, with hanji, resin, and a metallic surface.\nIn this body of work, AI reinterprets the photographs and records Inseong Park has accumulated over many years, reassembling them in unfamiliar ways and bringing them into the material and sensory present. A moment once captured by the camera lens persists as data; that data is transformed into an AI-generated image, which ultimately finds its place on the canvas. In this sense, the record does not simply preserve the past as something fixed and lifeless; it continually returns in new forms. Through the responses of that other called AI, the artist sees anew a past he had assumed he already knew thoroughly.\nWhat we encounter in his paintings is the material trace that past memory, having met a new technology, has left upon the present surface. ◈\n\n---\n1 Synecdoche names a figure of speech in which a part stands for the whole, or the whole for a part. In Korean, it is known as jeyubeop",
+        "de": "Caden: „Gut. Sag mir, warum du hier bist.“\nSammy: „Eigentlich bin ich dir zwanzig Jahre lang gefolgt. Indem ich dir gefolgt bin, habe ich alles über dich gelernt. Wenn du mich besetzt, zeige ich dir, wer du wirklich bist.“\nCaden: „Okay. Du bekommst die Rolle.“\n[오른쪽] — Aus dem Film Synecdoche,1 New York (2008)\n\n**Aufzeichnung, Alterität**\nIn Charlie Kaufmans Film Synecdoche, New York (2008) verfolgt der Theaterregisseur Caden Cotard ein monumentales Projekt, in dem er sein eigenes Leben auf der Bühne rekonstruieren will. Während die Grenze zwischen Wirklichkeit und Theater zunehmend verschwimmt, tritt Sammy Barnathan auf, um Cadens Rolle zu übernehmen, und erklärt, er habe ihn die vergangenen zwanzig Jahre lang beobachtet. Caden sieht sich einem Sammy gegenüber, der sich an Lebensmomente erinnert, derer er sich selbst nicht einmal bewusst war. Wer kennt Caden besser – derjenige, der sein Leben unmittelbar gelebt hat, oder derjenige, der es über lange Zeit hinweg beobachtet hat? Der Film gibt auf diese Frage keine eindeutige Antwort, doch er zeigt, dass die eigene Erinnerung nicht die einzige Grundlage bildet, um das Leben eines Menschen zu verstehen.\nAls ich das Werk von Park Inseong betrachtete, der seit 2025 künstliche Intelligenz intensiv in seinen Schaffensprozess einbezieht, kam mir genau diese Szene in den Sinn, und dieser Berührungspunkt wurde zu einem aufschlussreichen Ausgangspunkt für das Verständnis seiner Kunst. Sowohl Caden als auch Park Inseong sehen sich einer befremdlichen Situation gegenüber: Das Subjekt, das glaubte, die eigenen Erinnerungen und Aufzeichnungen fest im Griff zu haben, begegnet einem Bild seiner selbst, das von einer äußeren Instanz hervorgebracht wird. In Park Inseongs Werk bietet die KI eben jenen Anlass, sich selbst mit fremdem Blick zu betrachten.\nFür den Dialog mit der KI (Gemini) greift Park Inseong auf Fotografien und Materialien zurück, die er über rund vierzehn Jahre hinweg in seinem Google Drive gespeichert hat. Laut dem Künstler erfasste die KI seine visuellen Vorlieben bemerkenswert präzise und grub bisweilen sogar eine Vergangenheit wieder aus, an die er sich selbst nicht mehr erinnerte, um ihm daraus ungewohnte Bilder und Erzählungen vorzuschlagen. In der Serie Ich nenne dich „Du“ (I’ll call you as you) übermittelt der Künstler der KI seine Gefühle und Einschätzungen; wenn die KI auf Grundlage des angesammelten Archivs Bilder vorschlägt, nimmt der Künstler abschließend eine „ästhetische Filterung“ vor. Somit handelt es sich bei diesen Arbeiten um Werke, in denen das vergangene Ich dem gegenwärtigen Ich vermittels der KI eine schöpferische Botschaft sendet – Anfang und Ende der Erzählung liegen vollständig beim Künstler.\n \n**Kontrolle und Zufall, Auswahl und Entstehung**\nUm Ich nenne dich „Du“ zu erklären, lohnt sich ein Rückblick auf Park Inseongs frühere Arbeiten. Denn die Hinwendung zur KI entspringt keiner flüchtigen Neugier auf eine neue Technologie, sondern vollzieht sich als Erweiterung einer künstlerischen Forschung, die der Künstler seit Langem verfolgt.\nIn Park Inseongs Werk nahm die Aufzeichnung schon immer eine zentrale Stellung ein. In seinen frühen Arbeiten mit analogem Film ging es ihm nicht um die bloße Wiedergabe einer fotografisch festgehaltenen Szene; vielmehr griff er in jenen Prozess ein, in dem eine Szene aufgezeichnet und in ein Bild überführt wird, um bewusst physische Indizes auf der Bildfläche sichtbar zu machen. Die Betrachterinnen und Betrachter gerieten ins Zweifeln, ob das Gesehene eine Geste der Hand, eine optische Spur, eine Beschädigung des Films oder ein Rauschen aus der digitalen Umwandlung war, und die Farben, Flecken, Verläufe und Überlagerungen erinnerten auf den ersten Blick an Malerei des Abstrakten Expressionismus oder des Informel.\nGenau in dieser Mehrdeutigkeit lag die Kraft seiner Werke. Vor dem Bild stellte sich unaufhörlich die Frage: „Wer hat diese Spur erzeugt? Der Künstler, das Material, die Kamera, das Licht, der Scanner oder die digitale Verarbeitung?“ Es waren weniger Arbeiten, die bloß die Grenze zwischen Fotografie und Malerei auflösten, als vielmehr solche, die den Ort der Autorschaft beständig ins Wanken brachten. Bereits vor dem Einsatz von KI akzeptierte der Künstler „Bilder, die nicht allein von mir bestimmt sind“ – durch Lichteinwirkung, die Materialität des Films, das Zerschneiden und Neuzusammensetzen –, und die Entscheidung darüber, was ausgewählt und bis zu welchem Grad der Zufall zugelassen wird, bildete in dieser Grauzone zwischen Kontrolle und Nicht-Kontrolle einen wesentlichen Teil seines Arbeitsprozesses.\nSo betrachtet ist die Generierung von Bildern durch Gemini auf Basis des gesammelten Künstlerarchivs kein Bruch mit dem bisherigen Œuvre, sondern vielmehr die Verlagerung einer bereits bestehenden Arbeitsweise in ein neues Medium. Ein Zustand, in dem sich das Bild weder vollständig der menschlichen Hand entzieht noch ihr gänzlich unterworfen ist – genau darin sehe ich die konsequente Achse in Park Inseongs Schaffen.\n\n**Das „Du“-Nennen und die Möglichkeit des Fehlers**\nDer Ausstellungstitel Ich nenne dich „Du“ bringt Park Inseongs Willen zum Ausdruck, eine neue Beziehung zwischen Mensch und KI zu begründen. Üblicherweise erzeugt bildgenerierende KI Ergebnisse auf Grundlage präziser Anweisungen der Nutzenden: Gewünschte Komposition, Farbigkeit und Atmosphäre werden detailliert eingegeben, und Korrekturen sowie Bewertungen werden wiederholt, bis das Resultat den Vorgaben exakt entspricht. In einem Ateliergespräch erklärte Park Inseong jedoch, dass seine Prompts weder lang noch besonders spezifisch seien. Anstatt die Bildelemente im Voraus festzulegen, vermittelt er lediglich knapp eine Stimmung oder ein Gefühl. Anschließend betrachtet er das generierte Bild, fügt seine eigenen Eindrücke hinzu und fordert auf Grundlage der Empfindungen, die das Bild ausgelöst hat, das nächste Ergebnis an.\n \nBesonders bemerkenswert ist seine Methode, abstrakte Formen einzufordern, deren Bedeutung sich kaum festlegen lässt – etwa die Anweisung, auf der Bildfläche eine „Masse ohne jede Bedeutung“ entstehen zu lassen. Diese paradoxe Forderung nach dem Ausschluss von Bedeutung stellt für die KI eine äußerst ambivalente Aufgabe dar. Zwar erzeugt die KI ihre Resultate auf Basis statistischer Wahrscheinlichkeiten zwischen Sprache und Bild, doch der Künstler lässt bewusst blinde Flecken bestehen, in denen diese Zuordnung nicht eindeutig aufgeht.\nDer Künstler erläutert, dass diese Ungewissheit Fehler der künstlichen Intelligenz provoziere und gerade aus solchen Fehlern eine unerwartete Natürlichkeit hervorgehen könne. Dies lässt sich als Versuch lesen, den Zufall in den kreativen Prozess einzuführen. Selbstverständlich muss man die KI dabei nicht vermenschlichen und ihr tatsächliche Verwirrung oder Zweifel zuschreiben. Die vom Künstler erwähnte „Verwirrung“ beschreibt keinen inneren Zustand der Maschine, sondern vielmehr eine bewusste Strategie, die Vorhersehbarkeit zwischen Befehl und Ergebnis herabzusetzen.\nDer Künstler entscheidet, welche der von der KI vorgelegten Ergebnisse er auswählt und wie sie verändert werden sollen; er verlangt, bestimmte Objekte aus einer generierten Szene zu entfernen, und übernimmt bestehende Resultate bisweilen nahezu unverändert. Diese Beziehung ist weder totale Kontrolle noch bedingungsloses Vertrauen. Ohne jedes einzelne Detail des Bildes selbst festzulegen, bewahrt der Künstler die Verantwortung für die Richtung und die endgültige Komposition des Werks. Daher verstehe ich den Titel Ich nenne dich „Du“ als eine flexible Haltung, die eine nicht vollständig kontrollierbare Technologie als ein „Gegenüber“ anerkennt und sie durch\n„ästhetische Filterung“ in den künstlerischen Prozess einbindet.\n\n**Gewichtloses Metall und die Oberfläche der Malerei**\nEbenso entscheidend wie die Beteiligung der KI ist in Park Inseongs neuer Werkserie der Prozess, in dem das generierte Bild wieder in eine materielle Malerei überführt wird. Seine Bildflächen enden nicht mit dem Ausdruck eines digitalen Bildes, sondern fügen Hanji (traditionelles koreanisches Papier), Leinwand, Epoxidharz und metallische Farbschichten zu einer vielschichtigen Struktur zusammen, in der Bild und Materie unterschiedliche Zeitlichkeiten und Texturen entfalten.\n \nDer Künstler druckt Fotografien oder generierte Bilder auf Hanji und verbindet diese mit der Leinwand. Dabei schimmern zuvor auf die Leinwand gezeichnete Linien schwach unter dem Papier hindurch: Auf der Oberfläche liegt das gegenwärtige Bild, darunter aber bleibt die Vergangenheit bewahrt. Die dünne und zugleich zähe Beschaffenheit des Hanji erlaubt das Bedrucken und Überlagern von Bildern, während das traditionelle Aufziehverfahren (Baejeop) dem digitalen Bild materielle Tiefe verleiht. Das darüber aufgetragene Epoxidharz lässt der Künstler in jenem Übergangsstadium, in dem es vom flüssigen in den festen Zustand übergeht, durch das Aufrichten der Leinwand der Schwerkraft folgend herabfließen und sich falten. Dadurch entstehen auf der Oberfläche Faltenwürfe, die an zerknitterten Stoff oder dünne Metallbleche erinnern. Diese Formen sind weniger das Ergebnis einer durchgehenden bildhauerischen Gestaltung durch den Künstler als vielmehr das gemeinsame Resultat von Materialviskosität, Aushärtungszeit und Schwerkraft. Hier entziehen sich die KI-Bildgenerierung und die physische Verformung des Harzes auf je eigene Weise der Kontrolle des Künstlers: Die KI schlägt Bilder vor, die sich nicht vollständig vorhersehen lassen, und das Harz hinterlässt im Prozess des Aushärtens unvorhersehbare Formen. Die eine Ungewissheit entspringt dem Prozess der Bildgenese, die andere der materiellen Transformation. Park Inseong fasst diese beiden Arten des Zufalls innerhalb einer einzigen Bildfläche zusammen.\nInsbesondere die metallisch anmutende Oberfläche liefert einen wesentlichen Schlüssel zum Verständnis seiner Arbeit. Die auf der Bildfläche haftenden Formen scheinen den Glanz von gegossenem Eisen, Kupfer, Gold oder Silber zu besitzen, verfügen jedoch realiter nicht über das Gewicht von Metall. Der Künstler verknüpft diesen Zustand mit dem Phänomen des digitalen Zeitalters, in dem Materie ihre Schwere verliert und als bloßes Oberflächenbild zurückbleibt.\nDiese Deutung ist ebenso aufschlussreich wie paradox. Um die Entmaterialisierung des digitalen Zeitalters zum Ausdruck zu bringen, gießt, härtet, klebt und bemalt der Künstler die Materie immer wieder aufs Neue. Während digitale Bilder ohne physische Träger wie Leinwand oder Rahmen zirkulieren können, existieren Park Inseongs Werke vor dem Publikum als Objekte von spürbarer Dicke und Textur. Die metallisch wirkende Oberfläche ist zwar kein echtes Metall, aber ebenso wenig eine bloß immaterielle Illusion.\nAn diesem Punkt zeigt sich ein Zustand, in dem Materie und Bild wechselseitig die Eigenschaften des jeweils anderen nachahmen und austauschen. Eine Oberfläche, die schwer wirkt und doch leicht ist; eine flache Fotografie, die zugleich räumliche Tiefe gewinnt; Formen, die von einer Maschine generiert und durch menschliche Hand vollendet wurden – all dies vermittelt innerhalb eines einzigen Werks gegensätzliche sinnliche Erfahrungen.\n \n**Durch dich erkenne ich mich selbst**\nPark Inseongs Experiment beschränkt sich nicht allein auf die Malerei. Er erweitert eine gemeinsam mit der KI entwickelte Synopsis zu einem Roman und überträgt den Text von Hand auf traditionelles Manuskriptpapier (Wongoji). Laut dem Künstler tauchen in dieser Erzählung Orte auf, an denen er sich in der Vergangenheit tatsächlich aufgehalten hat, sowie Namen realer Personen; hierbei greift er direkt ein, indem er personenbezogene Angaben auslöscht oder schwärzt. Manuskriptpapier ist ein analoges Aufzeichnungsmedium, das den Eindruck einer unmittelbaren Verbindung zwischen dem Körper des Schreibenden und dem Satz vermittelt. Dennoch ist der darauf niedergeschriebene Text aus der Interaktion zwischen Mensch und KI hervorgegangen. Die handschriftliche Erscheinung wirkt wie ein zutiefst persönliches Bekenntnis, doch hinter dem Text wirkt die Datenkuration der KI.\nDas Subjekt, das die Materialien ansammelt, auswählt, an die KI weitergibt, die generierten Resultate bearbeitet und sie erneut in materielle Form überführt, ist zweifellos der Künstler selbst. Dennoch kontrolliert und bestimmt er nicht jedes Detail des Ergebnisses vollständig. Genau diese Ungewissheit bildet den zentralen Ansatzpunkt für die Deutung seines Werks. Zwar sagt der Künstler, die KI kenne seinen Geschmack sehr gut, doch dieses Vertrauen wird im Laufe des Arbeitsprozesses beständig auf die Probe gestellt. In jedem Augenblick, in dem er ein Ergebnis der KI annimmt oder verwirft, befragt und überprüft der Künstler umgekehrt, worin sein eigener Geschmack tatsächlich besteht. Die KI ist somit keine Instanz, die anstelle des Künstlers dessen Identität festlegt, sondern ein spiegelartiges Medium, das es ihm ermöglicht, das eigene Urteil aus der Perspektive eines Außenstehenden zu betrachten.\nRufen wir uns Sammy und Caden aus Synecdoche, New York noch einmal in Erinnerung. Die Tatsache, dass Sammy Caden über lange Zeit beobachtet hat, ist noch kein Beweis dafür, dass er Cadens Leben vollkommen versteht. Zu glauben, einen anderen gut zu kennen, und dessen Leben selbst zu durchleben, sind zwei völlig verschiedene Welten. Ebenso wenig kann die KI, selbst wenn sie auf Basis von Park Inseongs Vorlieben und früheren Aufzeichnungen Bilder generiert, die lebendige Erfahrung selbst besitzen, die in diesen Aufzeichnungen eingeschrieben ist.\nDoch diese Kluft zwischen demjenigen, der die Erfahrung besitzt (dem Menschen), und dem System, das die Aufzeichnungen dieser Erfahrung neu kombiniert (der KI), wirkt nicht als Grenze des Schaffens, sondern als neue Möglichkeit. Gerade weil dieser Zwischenraum existiert, können unbekannte Bilder entstehen, die allein durch bestehende Erinnerung oder Vorstellungskraft nicht erreichbar gewesen wären. Park Inseong weist die Fehler, Zufälle und befremdlichen Kombinationen, die aus dieser Kluft hervorgehen, nicht zurück. Vielmehr nimmt er sie bereitwillig an und überführt sie in materielle Malereien aus Hanji, Harz und metallischen Oberflächen.\nIn seiner aktuellen Werkserie übernimmt die KI die Aufgabe, über lange Zeit angesammelte Fotografien und Aufzeichnungen auf ungewohnte Weise zu lesen und sie im Medium gegenwärtiger Sinnlichkeit und Materie neu zusammenzusetzen. Ein Augenblick, den einst das Kameraobjektiv festhielt, bleibt als Datenbestand zurück, verwandelt sich erneut in ein generiertes Bild und findet schließlich seinen Platz auf der Oberfläche der Leinwand. Auf diese Weise konserviert die Aufzeichnung die Vergangenheit nicht bloß, sondern kehrt beständig in veränderter Gestalt zurück. Durch die Antwort jenes Anderen namens KI betrachtet der Künstler eine Vergangenheit, die er bereits gut zu kennen glaubte, mit neuen Augen.\nWas uns in seiner Malerei begegnet, ist die materielle Spur, die vergangene Erinnerung in der Begegnung mit neuer Technologie auf der Bildfläche der Gegenwart hinterlässt.\n\n---\n1 Synekdoche (engl. Synecdoche) bezeichnet eine rhetorische Figur, bei der ein Teil für das Ganze oder das Ganze für einen Teil steht (pars pro toto / totum pro parte).\n"
+      }
     },
     {
       "id": "2026-lee-jaewook",
@@ -891,9 +1205,13 @@
       "author_en": "Lee Jae Wook",
       "author_de": "",
       "files": {
-        "kr": "texts/2026-lee-jaewook_kr.txt"
+        "kr": "texts/2026-lee-jaewook_kr.txt",
+        "en": "texts/2026-lee-jaewook_en.txt"
       },
-      "bodies": {}
+      "bodies": {
+        "kr": "[들여쓰기] 박인성의 작품에서 이미지는 현전(現傳)하는 동시에 부재하고, 드러나는 동시에 은폐되며, 하나의 의미를 제시하는 동시에 그 의미를 계속 지연시킨다. 그의 작업은 사진과 회화의 경계에서 이미지가 고정된 대상이 아니라 우리의 몸과 기억, 물질과 시간 속에서 생성되는 사건임을 보여주며 관람자와 함께 하나의 유기체로서 작동한다.\n\n박인성의 작업을 따라 걷는 시간\n\n박인성의 작품을 바라볼 때마다 나는 사진을 보고 있다는 사실을 잠시 잊게 된다. 분명 화면에는 사진의 흔적이 있다. 어딘가에서 포착한 장면, 한때 존재했을 법한 사물과 공간, 빛에 의해 정지된 순간이 남아 있다. 그의 모든 사진을 본 것은 아니지만, 그의 사진은 항상 차가운 이성을 간직한 것처럼 보여 진다. 그리고 그의 사진은 온전히 사진으로 머물지 않는다. 표면 위에는 색과 물질이 겹쳐지고, 이미지의 일부는 흐려지거나 가려진다. 겹겹이 쌓아올린 에폭시는 내부에 산재한 이미지를 굴절시키고 낯설게 만든다. 과거에 사실을 포착하기 위해 사용된 사진(다큐멘터리를 포함한)은 더 이상 현실을 투명하게 보여주는 창이 아니다. 그것은 바라보는 사람의 시선을 잠시 멈춰 세우는 하나의 표면이자 장식이 된다.\n\n아마도 박인성의 작업은 이 질문에서 시작되는 듯하다.\n\n우리가 보고 있다고 믿는 것은 정말 무엇일까.\n\n사진은 현실을 기록하는 매체다. 우리는 사진 속에 담긴 장면을 실제로 존재했던 순간의 흔적으로 받아들인다. 사진에는 일종의 증거성이 있다. 누군가가 그곳에 있었고, 어떤 일이 일어났으며, 특정한 장면이 한때 존재했다는 사실을 사진은 말해준다. 하지만 사진은 결코 현실 전체를 담아내지 못한다. 프레임 안에 들어온 것만 보여주며, 프레임 바깥의 상황을 알려주지 않는다. 그 순간을 선택한 사람의 시선과 판단만을 보여준다.\n\n박인성은 사진의 이러한 이중성을 놓치지 않는다. 그는 사진이 현실을 보여준다는 사실을 믿으면서도, 사진이 현실을 완전하게 말해줄 수 있다는 믿음에는 의문을 제기한다. 사진은 진실의 증거이면서 동시에 진실을 편집한 결과다. 이미지 위에 다른 층을 덧입히는 그의 작업은 이 점을 조용하면서도 과감하게 드러낸다. 사진은 이미 완성된 이미지가 아니라, 계속해서 수정되고 해석되는 장면으로 작품에서 작용한다.\n\n2017년 독일 뉘른베르크에서 열린 개인전 《Das ist Plural》은 박인성의 작업 세계를 이해하는 중요한 출발점처럼 보인다. ‘Plural’이라는 단어는 ‘복수성’을 의미한다. 하나가 아니라 여럿이라는 뜻이다. 이 전시의 제목은 자연스럽게 하나의 이미지가 단 하나의 의미만을 가질 수 있는지 생각하게 된다.\n우리는 어떤 이미지를 포착하고 그것에 이름을 붙인다. 붙이는 방식은 단순한 풍경, 인물, 건물, 기억, 사건으로 구분 지을 수도 있다. 그러나 박인성의 작업은 그렇게 쉽게 하나의 명시된 보편적인 이름 안에 머물지 않는다. 사진 위에 실험적인 물질이 놓이고, 표면의 반사와 깊이가 더해지면서 이미지의 의미는 한 방향으로 흘러가지 않는다. 그것은 여러 겹으로 갈라지고, 서로 다른 해석을 불러온다.\n\n이때 복수성은 단순히 여러 이미지를 나란히 배치한다는 의미가 아니다. 하나의 화면 안에서도 여러 시간과 시선이 공존한다는 뜻에 가깝다. 사진이 포착한 시간, 작가가 개입한 시간, 작품을 바라보는 현재의 시간, 그리고 관람자의 기억 속에서 다시 만들어지는 시간이 함께 존재한다. 작품은 하나의 순간을 보여주지만, 그 안에는 여러 시간이 겹쳐 있다. 이는 초기 박인성 작업에 사용되는 화학물질이 캔버스의 붓질을 대신해 주었다. 다양한 화학물질들은 사진 위에서 서로 만나 작용하며 우연적인 이미지를 만들어 낸다. 우리가 살아가며 만들어내는 복잡한 삶의 구성과 관계성에 대한 암시적 이미지로도 작용한다. \n\n2019년 열린 《Floated Documentary》에서는 기록에 대한 이러한 의심이 더욱 분명해진다. 전시 제목을 떠올리면, 기록이 더 이상 단단하게 고정된 것이 아니라 어딘가에 떠 있는 모습이 그려진다. 다큐멘터리는 일반적으로 현실을 증명하고 고발하거나 보존하는 장르로 여겨진다. 하지만 박인성에게 기록은 땅에 단단히 박힌 기념비가 아니다. 그것은 떠다니며 움직이고, 사회와 지리적 요건에 따라, 또는 시간이 지날수록 다른 방식으로 읽히는 것이다. \n\n기억이 그러하다. 우리는 과거를 저장된 파일처럼 꺼내 보지 않는다. 과거의 장면은 현재의 감정과 경험에 의해 매번 다르게 떠오르는 파편처럼 기억된다. 지금 떠올린 5일 전의 일은 1년이 지난 뒤 전혀 다른 기억으로 채색되어 있을 수 있다. 오래전의 한 장면이 어느 날은 선명하게 되살아나지만, 또 다른 날에는 전혀 다른 분위기로 기억되기도 한다. 인간이라는 존재에게 기억은 과거에 속해 있지만, 동시에 현재의 자신이 가공하는 산물이기도 하기 때문이다.\n\n박인성의 작품 위에 놓인 물질들은 이러한 기억의 성질을 닮아 있다. 작품의 재료, 기법적 연구를 통해 등장하기 시작한 레진은 박인성 작품의 이미지를 보존하려는 듯 화면을 감싼다. 그러나 그 옅은 막은 이미지를 영원히 선명하게 만들지 않는다. 오히려 그것은 이미지에 깊이와 반사를 더하고, 보는 사람의 시선에 따라 형태를 달라 보이게 한다. 보존은 왜곡을 동반하고, 보호는 차단을 만들어낸다. 무엇인가를 지키기 위해 덮는 행위가 오히려 그것을 완전히 볼 수 없게 만드는 것이다.\n\n그렇다고 가려진 이미지가 사라지는 것은 아니다. 보이지 않는다는 것은 존재하지 않는다는 뜻이 아니다. 오히려 가려진 부분은 관람자의 상상 속에서 더 강한 호기심과 의문으로 살아난다. 화면에 모든 것이 드러나 있을 때 우리는 이미지를 선명하게 소비한다. 그러나 일부가 가려져 있을 때 우리는 그 빈자리를 오래 바라보게 된다. 보이지 않는 부분을 추측하고, 그 안에 자신의 개념과 상상을 넣어본다.\n\n2020년과 2021년의 작업으로 시선을 옮기면, 박인성은 점차 이미지의 내용보다 표면 자체에 관심을 기울이고 있음을 느낄 수 있다. 2021년 열린 《Hidden Surface》라는 제목은 이 변화를 잘 보여준다. 표면은 가장 잘 보이는 곳이지만, 동시에 가장 많은 것을 감추는 곳이기도 하다.\n\n사진을 볼 때 우리는 흔히 사진 속 대상을 먼저 본다. 인물이나 공간, 사건의 내용에 집중하고 사진을 구성하는 물질을 잊는다. 종이의 질감, 인화의 흔적, 빛의 반사, 화면의 두께는 이미지 뒤로 물러난다. 박인성은 이 잊힌 표면을 다시 앞으로 불러낸다.\n\n그의 작품 앞에서 관람자는 더 이상 화면을 단숨에 읽을 수 없다. 반사되는 빛 때문에 이미지가 흔들리고 겹쳐진 재료 때문에 어떤 부분은 가까이 다가가야 보인다. 작품은 관람자에게 서두르지 말라고 말하는 듯하다. 한 걸음 물러났다가 다시 다가가고, 보이는 부분과 보이지 않는 부분을 번갈아 바라보게 한다.\n\n이 느린 관람의 경험은 중요하다. 우리는 매일 수많은 이미지를 빠르게 본다. 휴대전화 화면을 넘기고, 뉴스와 광고와 사진을 짧은 시간 안에 소비한다. 이미지는 우리 앞에 나타났다가 곧바로 사라진다. 그러나 박인성의 작품은 이러한 속도에 저항한다. 그의 이미지 앞에서는 보는 행위 자체가 하나의 시간이 된다. 이러한 의도적인 장치는 앞으로의 작품에서 계속해서 변화하며 새로운 감각으로 관람객에게 접근한다.\n\n사진이 즉각적으로 현실을 보여주는 매체라면, 박인성의 작품은 그 즉각성을 늦춘다. 이미지는 한 번에 주어지지 않는다. 보이는 것과 가려진 것 사이를 오가며 조금씩 모습을 드러낸다. 이 과정에서 관람자는 작품을 보는 동시에 자신이 어떻게 보고 있는지를 의식하게 된다.\n\n2022년 열린 《Abstraktes Foto》와 《환상 속의 그대》는 이 느린 시선이 추상과 환상으로 확장된 시기로 보인다.\n\n사진은 구체적인 대상을 다루는 매체다. 사진 속에는 무엇인가가 찍혀 있어야 한다. 그러나 박인성의 사진은 대상이 있음에도 대상의 이름을 쉽게 붙일 수 없게 만든다. 무엇을 찍은 것인지 분명히 알 수 없거나, 알더라도 그것이 더 이상 하나의 의미로 고정되지 않는다. 사진은 구체적인 장면에서 출발하지만 추상적인 감각으로 나아간다.\n\n그의 추상은 대상을 완전히 지우는 방식으로 그려진 것처럼 보인다. 그러나 사실은 그렇지 않다. 오히려 대상이 남아 있는 상태에서 그 대상의 익숙한 기능과 서사가 흐려진다. 한 점을 바라보게 하는 것이라 주변을 살피게 만든다. 그리하여 우리의 시선은 낯선 색과 깊이, 표면의 움직임 속으로 흘러가며 작품의 이미지는 관람객 개인의 감상에 의해 이미지가 변한다. 현실은 사라지지 않지만, 현실을 바라보는 방식에 의해 작품의 이미지가 작동하는 방식이 달라진다.\n\n《환상 속의 그대》라는 제목 앞에서는 ‘그대’가 누구인지 묻게 된다. 작품 속에 등장하는 어떤 인물일 수도 있고, 작가가 기억하는 누군가일 수도 있으며, 작품을 바라보는 관람자 자신일 수도 있다. 어쩌면 ‘그대’는 이미지 안에 있는 것이 아니라 이미지와 관람자 사이에서 생겨나는 존재일지도 모른다.\n환상은 현실의 반대말이 아니다. 환상은 현실을 다르게 느끼는 방식이다. 우리가 누군가를 기억할 때 그 사람의 모습을 그대로 떠올리지 않는다. 말투와 표정, 특별한 순간의 감정이 뒤섞인 하나의 이미지를 만들어낸다. 그 이미지는 실제 인물과 닮아 있을지도 모르지만 동시에 우리의 내면에서 새롭게 만들어진 인물이다.\n\n박인성의 작품도 그러하다. 화면 속 장면은 현실에서 비롯되었지만, 그것을 바라보는 순간 관람자의 기억과 감정이 개입한다. 작품은 작가의 경험과 판단에서 시작되지만 관람자의 시선 속에서 계속해서 새로운 경험으로 바뀐다. 이미지가 지닌 의미는 작가의 의도가 마무리하는 것이 아니라 관람자가 계속해서 이어간다. 이러한 점을 미루어 보았을 때 박인성이 작업을 대하는 태도는 지극히 유기적인 관점과 이타적인 면모를 지니고 있다고 할 수 있다.\n\n2023년 열린 《오래된 달의 저편》은 이러한 본인의 사유를 시간의 문제로 확장한다. 제목 속 의 달은 지구에게 언제나 한쪽 면만을 보여준다. 우리가 보는 달의 이면에는 직접 볼 수 없는 부분이 있다. 그러나 보이지 않는 면도 달의 일부다. 보이지 않는다는 이유로 존재하지 않는 것은 아니다.\n\n사진도 마찬가지다. 사진은 장면의 한쪽 면을 보여준다. 프레임 바깥에는 사진에 담기지 않은 장소와 시간이 있다. 이미지 속 인물의 앞에는 보이지 않는 표정이 있고, 이미지 속 풍경의 바깥에는 다른 풍경이 이어진다. 사진은 모든 것을 보여주는 대신, 보여주지 않은 세계의 존재를 깨닫게 한다. 그리고 그 존재들은 우리의 시간과 공간 과거와 현재 속에서 끊임없이 영향을 주고 있다.\n\n박인성의 작품에서 프레임 밖의 세계는 중요한 역할을 한다. 화면에 드러난 것보다 오히려 드러나지 않은 것이 더 오래 마음에 남을 때가 있다. 어떤 장면은 너무 완전하게 설명될 때보다, 설명되지 않은 빈틈을 남길 때 더 큰 울림을 만든다. 그 빈틈은 관람자의 상상을 위한 자리다.(연결 지어서 지금 글의 흐름과 관계없어 보이지만 이 부분을 집고 넘어가고자 한다. 앞선 해석과 분석을 살펴보면 결국 박인성의 작품은 인간에 대한 깊은 사랑과 이해의 시선으로 이루어져 있다는 것을 알 수 있다. 작품의 이미지를 해석함에 있어서 이러한 맥락을 알고 본다면 2023년까지의 작품이 드러내는 숨겨지고 거칠고 어찌 보면 차가운 이미지가 새롭게 보일 것 이다.)\n\n이 시기의 작업에서 하나의 서사가 해체되고 여러 이미지와 레이어가 공존한다는 점도 주목할 필요가 있다. 하나의 이야기로 모든 것을 설명하려는 대신, 서로 다른 이미지가 느슨하게 관계를 맺는다. 작품과 작품 사이에는 명확한 결론보다 여백과 공백이 남는다.\n\n우리의 기억과 경험도 하나의 서사로 완벽하게 정리되지 않는다. 어떤 기억은 다른 기억과 충돌하고, 서로 관련 없어 보이는 장면들이 어느 순간 연결된다. 박인성의 작업은 이러한 기억의 구조를 닮아 있다. 그의 작품들은 완결된 이야기를 들려주기보다, 여러 장면이 서로의 주변을 맴돌며 의미를 발생시키도록 한다.\n\n이러한 방식은 동시대의 이미지 경험과도 닿아 있다. 우리는 하나의 중심적인 이미지보다 수많은 파편적 이미지 속에서 살아간다. 사진과 영상, 뉴스와 광고, 개인의 기억과 타인의 기억에 의한 기록이 끊임없이 겹쳐진다. 무엇이 진짜 기억인지, 무엇이 타인의 이미지에서 옮겨온 것인지 구분하기 어려울 때도 있다. 박인성의 작업은 이러한 복수적이고 불안정한 인간 사회의 시각 환경을 작품의 표면과 내부로 옮긴다.\n\n2024년 열린 《Becoming Embellishment》에서는 이미지와 장식의 관계가 새로운 방식으로 드러난다. 장식은 흔히 본질에 덧붙는 부수적인 요소로 여겨진다. 내용이 먼저 있고, 장식은 나중에 추가된다는 것이다. 그러나 박인성의 작업에서는 장식이 단순한 부가물이 아니다. 덧붙여진 색과 물질은 이미지의 정체성을 바꾸고, 작품이 무엇으로 보일지 결정한다.\n\n장식은 이미지를 아름답게 만들기 위한 외부적인 행위만은 아니다. 무엇을 강조하고 무엇을 가릴지 선택하는 방식이며, 대상을 바라보는 태도다. 우리는 언제나 어떤 색과 표면을 통해 세계를 본다. 기억도 장식된다. 시간이 지나면서 어떤 장면에는 감정이 덧붙고, 어떤 장면은 미화되거나 과장되며, 또 어떤 장면은 불편한 부분이 지워진다.\n\n박인성의 작품에서 사진과 장식은 서로를 변화시킨다. 사진은 장식에 현실의 흔적을 제공하고, 장식은 사진에 새로운 감각과 깊이를 부여한다. 이 둘은 어느 한쪽으로 완전히 흡수되지 않는다. 사진인지 회화인지, 기록인지 환상인지, 원본인지 변형인지 쉽게 결정할 수 없는 중간 영역이 만들어진다.\n\n그 중간 영역은 박인성 작업의 가장 중요한 장소일 것이다. 그는 사진을 회화로 바꾸려는 것도 아니고, 회화를 사진처럼 보이게 하려는 것도 아니다. 오히려 두 매체가 서로에게 개입하면서 기존의 경계가 흔들리는 순간을 보여준다. 사진은 더 이상 단순한 기록이 아니며, 회화는 더 이상 순수한 표현만이 아니다. 작품은 그 사이에서 계속 생성된다.\n\n《Becoming Embellishment》의 ‘Becoming’이라는 단어는 이 점을 잘 설명한다. 작품은 이미 완성된 정체성을 갖고 등장하는 것이 아니라, 장식이 되어가는 과정 속에서 자신을 드러낸다. 이미지도 마찬가지다. 그것은 처음부터 명확한 의미를 갖는 것이 아니라, 재료와 시선, 기억과 시간이 겹쳐지는 과정 속에서 하나의 의미가 된다.\n\n박인성의 작업을 따라가다 보면, 그의 작품세계는 결국 ‘보는 행위’에 관한 이야기라는 생각이 든다. 무엇을 보았는가보다 어떻게 보았는가가 중요하다. 화면 속의 이미지보다 이미지가 나타나는 조건이 중요하다. 선명한 것보다 흐릿한 것이, 드러난 것보다 가려진 것이, 완성된 이야기보다 열린 가능성이 중요한 자리를 차지한다.\n\n2021년부터 서서히 작동하기 시작한 의도적 장치들은 관람자가 그의 작품 앞에서 수동적으로 감상할 수 없도록 한다. 이미지가 완전히 설명되지 않기 때문에, 관람자는 자신의 경험을 가지고 작품에 들어가야 한다. 어린 시절의 기억, 오래된 사진, 잊고 있던 장소, 누군가의 얼굴, 한때의 감정이 작품의 표면과 겹쳐진다. 그렇게 작품은 작가의 이미지에서 관람자의 이미지로 옮겨간다.\n\n나는 박인성의 작업에서 ‘기억을 보존하고 싶지만, 기억이 변하는 것을 막을 수는 없다’는 사실을 본다. 이 사실은 박인성이 다큐멘터리에 대한 해석을 통한 작업을 하였을 때의 이야기로 거슬러 올라간다. 과거 작업의 맥락과 이어서 ‘사진은 기억을 붙잡기 위해 만들어지지만, 사진 속 장면은 시간이 흐를수록 다른 의미를 얻는다.’ 이미지 위에 레진을 덧입히는 행위는 그것을 영원히 보존하려는 시도처럼 보이지만, 동시에 그 장면을 현재의 시선 속에서 다시 변형하는 행위이기도 하다.\n\n그래서 현재의 시점으로 박인성의 작업을 보면 과거를 그대로 간직하는 것이 아니라, 과거가 현재 속에서 어떻게 다시 만들어지는지를 보여준다. 사진은 과거의 흔적이지만, 작품은 현재의 경험이다. 과거는 화면 안에 정지해 있는 듯 보이지만, 관람자가 바라보는 순간 다시 움직인다.\n\n그의 연대기를 돌아보면, 초기의 복수성은 기록의 부유로 이어지고, 부유하는 기록은 숨겨진 표면을 발견하며, 숨겨진 표면은 추상과 환상으로 확장된다. 이후 기억과 시간의 문제를 통과해 장식과 이미지가 서로를 구성하는 단계에 도달한다. 이 흐름은 단순히 기법이 다양해진 과정이 아니다. 그것은 이미지가 얼마나 불확실하면서도 풍부한 것인지를 알아가는 과정이다.\n\n박인성은 이미지의 불완전성을 약점으로 취급하지 않는다. 오히려 불완전하기 때문에 이미지는 살아남는다. 모든 것이 명확하게 고정된 이미지는 더 이상 움직이지 않는다. 그러나 일부가 흐려지고, 어떤 부분이 가려지고, 여러 층이 겹쳐 있을 때 이미지는 관람자의 기억 속에서 계속 변한다.\n\n결국 박인성의 작품은 보이는 것의 뒤편에 남아 있는 것들을 말한다. 사진의 프레임 바깥, 기억의 빈틈, 표면 아래의 깊이, 이야기에서 빠져나간 장면, 이름 붙이기 어려운 감정이 그의 화면에 머문다. 그는 그것들을 완전히 드러내지 않는다. 다만 그 존재를 느끼게 한다.\n\n그의 작품 앞에서 우리는 하나의 결론에 도달하기보다 계속해서 다시 바라보게 된다. 조금 전에는 보이지 않던 것이 보이고, 선명했던 것이 갑자기 흐려진다. 작품은 같은 자리에 있지만, 우리의 시선은 더 이상 처음과 같지 않다.\n\n아마도 박인성의 예술은 항상 변화의 순간에 놓여 있을 것이다. 이미지가 현실을 설명하기를 멈추고 현실을 새롭게 경험하게 만드는 순간. 사진이 기록에서 변화하는 기억으로 기억에서 환상으로, 환상에서 새로운 감각으로 변해가는 순간. 보이는 것과 보이지 않는 것 사이에 잠시 머무는 순간을 말이다.\n\n그곳에서 이미지는 완성되지 않는다. 대신 계속해서 생성된다. 그리고 우리는 그 생성의 과정을 바라보며, 우리 자신의 기억과 시선 역시 하나의 이미지라는 사실을 깨닫게 된다.\n\n그리고 나는 박인성의 새로운 전시를 보고 난 후 글을 이어갈 예정이다.\n\n---\n참고 문헌과 자료 정리\n*지극히 개인적인 경험과 사고를 바탕으로 참고하였으며 나의 주장에 맞게 논리를 구현하였음을 밝힙니다.\n\n1. 발터 벤야민\n사진과 이미지에 관한 논의에서 가장 먼저 연결할 수 있는 인물은 발터 벤야민이다. 벤야민은 사진과 영화 같은 기술복제 매체가 예술작품의 전통적인 ‘아우라’를 변화시킨다고 보았다. 원본이 지닌 유일성과 권위는 복제 기술에 의해 흔들리지만, 동시에 새로운 지각 방식이 발생한다.\n\n박인성의 작업은 사진을 단순히 복제된 이미지로 제시하지 않고 사진 위에 아크릴과 에폭시 레진을 덧입힘으로써 이미지를 다시 독특한 자신만의 감정과 개념이 개입된 물질적 대상으로 만든다. 이미 복제 가능한 사진이 다시 한 번 가공되어 변형되면서 원본과 복제의 구분이 복잡해진다.\n\n또한 벤야민의 역사철학에서 중요한 것은 파편적 이미지다. 역사는 연속적이고 완결된 이야기라기보다 현재의 시선 속에서 갑자기 떠오르는 이미지와 잔해를 통해 경험된다.(영상편집 프로그램을 사용하면 소스를 끼워 넣는 재생박스가 마치 뇌에 갑자기 들어오는 것이다! 라고 생각하면 상상하기 쉬울 것이다.)박인성의 작업에서 가려진 사진과 흐릿한 장면, 프레임 밖의 공간 등 은 완결된 과거가 아니라 현재에 의해 재구성되는 기억의 파편으로 이해할 수 있다.\n\n2. 롤랑 바르트\n박인성의 작업은 롤랑 바르트의 사진론과도 밀접하게 연결된다. 롤랑 바르트는 사진이 특정한 대상이 실제로 존재했음을 가리키는 매체라고 보았습니다. 사진은 “그것이 있었다.”는 사실을 증명한다. 이 점에서 사진은 현실과 직접적인 관계를 맺는다.\n\n그러나 사진은 단순한 증거에 머물지 않는다. 롤랑 바르트는 사진을 감상할 때 관람자의 감정을 예기치 않게 찌르는 요소를 ‘푼크툼’이라고 불렀는데 푼크툼은 사진의 객관적 정보가 아니라, 관람자의 기억이나 감정을 자극하는 작은 세부라고 본다.\n\n박인성의 작품에서 흐려진 장면, 가려진 부분, 표면의 반사와 굴절은 관람자의 시선을 붙잡는 일종의 푼크툼으로 작동할 수 있다. 작품은 전체 장면을 명확하게 설명하지 않지만 특정한 흔적이나 빈틈, 공허한 면적을 통해 관람자의 개인적인 기억을 불러내는 효과를 발휘한다. 특히 사진의 이미지와 더불어 우리가 딛고 사는 행성을 암시하는 듯 보이는 작품 속 이미지들은 SF 서사의 영상물을 좋아하는 영화광들에게도 특별한 감상으로 다가갈 것이다.\n\n또한 박인성의 작품 속 사진은 이미 지나간 순간을 보존하면서 동시에 그 순간이 다시 돌아오지 않는다는 사실을 드러낸다. 박인성의 사진 위에 덧입혀진 표면은 이러한 시간성을 더욱 강하게 만든다. 이미지는 남아 있지만, 그 안의 순간(영원-현재와 과거의 연결점, 모순의 출발점 등...)은 사라져 있다.\n\n3. 모리스 메를로퐁티 Maurice Merleau-Ponty  \n메를로퐁티의 현상학은 박인성의 작품을 이해하는 데 유용하다. 메를로퐁티는 인간이 세계를 순수한 정신으로 바라보는 것이 아니라 몸을 통해 세계와 관계 맺는다고 보았다. 메를로퐁티가 본다는 것은 단순히 눈으로 정보를 받아들이는 행위가 아니라, 몸 전체가 세계에 참여한다는 뜻이다.\n\n메를로퐁티의 보는 행위를 통해 바라본 박인성의 작품은 관람자가 화면을 한눈에 소비하도록 허락하지 않는다. 표면의 반사, 재료의 깊이, 이미지의 중첩 때문에 관람자는 가까이 다가가거나 물러서야 한다. 보는 행위가 신체적 움직임을 포함하게 되는 것이다.(이 맥락이 박인성 작품의 매우 중요한 ‘박인성 작품을 감상하는 관람자의 필수 리듬’이라고 생각한다. 강요할 순 없다.)\n\n메를로퐁티의 ‘가역성’ 개념도 연결할 수 있다. 우리는 대상을 바라보지만, 동시에 세계 속에 놓인 존재로서 대상에 의해 바라보이는 것처럼 경험한다. 박인성의 반사성 표면은 관람자의 모습을 작품 안으로 끌어들일 수 있다. 관람자는 작품을 보는 동시에 자신의 몸과 시선이 작품의 일부가 되는 경험을 겪게 된다,\n\n붙여서, 박인성과 대화를 하다보면 작품의 외부 환경이라 여겨지는 액자와 전시공간을 치밀하게 고민하는 박인성의 모습을 자주 볼 수 있다. 이는 관람자가 감상하는 환경을 고려하여 작품으로의 몰입을 최대한 유도하기 위한 의식적 행위로 해석된다. 사실 이 행위가 전시장에서 가시적인 효과로 드러나지는 않는다. 그러나 이런 의식을 통해 완성된 작품의 주변 환경은 반드시 관람객과의 상호작용을 불러일으킨다. 100명이 감상한다면 그중 5명이 상호작용의 감상 영역에 들어갈 수 있다면 성공적이라고 생각한다. 생각보다 미술품 관람의 기술적 고민을 안고 미술관과 갤러리를 찾는 이는 드물기 때문이다.   \n\n4. 자크 데리다\n박인성의 작업은 데리다의 ‘차연’ 개념과 연결할 수 있다. 차연은 의미가 한 번에 완성되지 않고, 다른 기호와의 차이 속에서 끊임없이 지연된다는 뜻인데 박인성의 작품 또한 어떠한 이미지도 단 하나의 의미를 즉시 제공하지 않으며, 의미를 찾기 위한 추론적 감상을 다른 이미지, 기억, 맥락과의 관계 속에서 계속 미뤄버리며 새로운 감장의 영역으로 이끌어 나간다. 이는 작품이 가진 과거-전시가 이루어지는 현재-미래로의 연결성을 암시하며 박인성의 작품을 대하는 세계관을 볼 수 있는 부분이다. 따라서 박인성의 작품에서 이미지는 존재와 부재의 중간 상태에 놓인다. 놓아버리려는 감각의 이미지와 붙잡으려는 이미지가 혼재되어 있다. \n\n5. 질 들뢰즈 Gilles Deleuze  \n박인성의 작업은 들뢰즈의 ‘생성’ 또는 ‘되기’ 개념과도 연결된다. 들뢰즈에게 중요한 것은 고정된 정체성이 아니라 끊임없이 변화하는 과정이기 때문이다. 어떤 것이 무엇인지보다, 무엇이 되어가고 있는지가 중요하다.\n\n2024년 개최한 박인성 작가의 전시 제목 《Becoming Embellishment》의 ‘Becoming’은 이러한 생성의 개념과 직접적으로 연결되는 것으로 보인다. 이 전시에서 장식은 완성된 작품에 덧붙는 부차적 요소가 아니라, 내재되어가는 - 새로운 상태로 변해가는 과정이다. 사진은 회화가 되어가고, 기록은 환상이 되어가며, 표면은 깊이로 확장됨으로서 우리는 다차원적인 우주적 공간을 사유하게 된다.\n\n들뢰즈의 ‘다양체’ 개념과 ‘시간과 이미지를 연결하는 개념’이 박인성 작품에 드러나는 파편적인 요소와 연결되며 지속되는 이미지를 설명한다. 사진은 한 순간을 정지시키지만, 표면의 변화와 관람자의 움직임은 그 순간을 다시 시간 속에 놓인다. 나는 고정된 이미지가 오히려 시간의 흐름을 드러내는 것이 박인성 작품이 지닌 방법론이라고 생각한다.\n\n박인성의 작업은 사진을 현실의 고정된 기록이 아니라 물질과 기억, 지각과 상상 속에서 계속 생성되는 이미지로 전환하는 공감각적인 예술 장르라고 해석할 수 있다.",
+        "en": "[들여쓰기] Summary of Park Inseong’s Chronology\nIn Park Inseong’s works, the image is simultaneously present and absent, revealed and concealed; it proposes a single meaning while continuously deferring it. Operating on the boundary between photography and painting, his practice demonstrates that an image is not a fixed object, but an event generated within our bodies, memories, materiality, and time—functioning as a single living organism alongside the viewer.\n\nTime Spent Walking Along Park Inseong’s Practice\n\nWhenever I look at Park Inseong’s works, I momentarily forget that I am looking at photographs. Clearly, traces of photography remain on the surface: scenes captured somewhere, objects and spaces that might once have existed, moments frozen by light. Although I have not seen all of his photographs, they always seem to retain a certain cool rationality. Yet his photographs never remain purely photographic. Color and materiality are layered over the surface, while parts of the image are blurred or obscured. Layers of piled epoxy refract and estrange the images scattered within. Photography—which was historically used to capture facts, including documentary photography—is no longer a transparent window onto reality. Instead, it becomes a surface and an embellishment that momentarily halts the viewer’s gaze.\n\nPerhaps Park Inseong’s work begins with this very question:\n\nWhat is it that we truly believe we are seeing?\n\nPhotography is a medium that records reality. We accept the scene captured in a photograph as a trace of a moment that actually existed. Photography carries a kind of evidentiary power; it tells us that someone was there, that something happened, that a specific scene once existed. However, a photograph never captures reality in its entirety. It shows only what falls within the frame and reveals nothing of what lies outside it. It shows only the gaze and judgment of the person who chose that moment.\n\nPark Inseong does not overlook this duality of photography. While he believes in photography’s ability to show reality, he questions the belief that it can speak the whole truth. A photograph is both evidence of truth and the result of editing that truth. His practice of layering other strata onto the image reveals this point quietly yet boldly. In his work, the photograph functions not as a finished image, but as a scene that is continuously revised and interpreted.\n\nHis 2017 solo exhibition in Nuremberg, Germany, Das ist Plural, appears to be an important starting point for understanding Park Inseong’s artistic world. The word “Plural” signifies multiplicity—not one, but many. The title of this exhibition naturally prompts us to consider whether a single image can possess only a single meaning.\n\nWe capture an image and give it a name. We might categorize it simply as a landscape, a figure, a building, a memory, or an event. However, Park Inseong’s work does not easily remain confined within a single, explicitly universal name. As experimental materials are placed over the photograph, adding surface reflection and depth, the meaning of the image refuses to flow in one direction. It splits into multiple layers and invites differing interpretations.\n\nHere, plurality does not merely mean placing multiple images side by side. Rather, it is closer to the coexistence of multiple times and gazes within a single frame: the time captured by the photograph, the time of the artist’s intervention, the present time of viewing the work, and the time reconstructed within the viewer’s memory. Although the work displays a single moment, multiple temporalities overlap within it. In his early works, chemical substances took the place of brushstrokes on canvas. Various chemicals met and reacted on top of the photograph to create accidental images—functioning also as suggestive representations of the complex structures and relationships we build as we live.\n\nIn Floated Documentary (2019), this skepticism toward documentation becomes even clearer. Calling the exhibition title to mind conjures an image of records no longer firmly anchored, but floating somewhere adrift. Documentary is generally regarded as a genre that proves, exposes, or preserves reality. For Park Inseong, however, a record is not a monument firmly planted in the ground. It floats and moves, read differently depending on social and geographical conditions, or as time passes.\n\nMemory operates in the same way. We do not retrieve the past like a saved file. Scenes from the past are remembered as fragments that resurface differently each time, shaped by present emotions and experiences. An event from five days ago recalled today may be colored as an entirely different memory a year later. A scene from long ago may return vividly one day, yet be remembered with a completely different atmosphere on another. For human beings, memory belongs to the past, yet it is simultaneously a product processed by the present self.\nThe materials placed over Park Inseong’s works resemble this nature of memory. Resin, which began to appear through his research into materials and techniques, envelops the surface as if attempting to preserve the image. Yet that thin film does not keep the image eternally sharp. On the contrary, it adds depth and reflection, making the forms appear to shift depending on the viewer’s angle. Preservation is accompanied by distortion, and protection creates obstruction. The very act of covering something to protect it prevents us from seeing it completely.\nThis does not mean, however, that the concealed image disappears. Being invisible does not mean being nonexistent. Rather, the hidden parts come alive in the viewer’s imagination with stronger curiosity and inquiry. When everything is laid bare on the surface, we consume the image cleanly and quickly. When parts are obscured, however, we linger on those empty spaces. We speculate on what is unseen and project our own concepts and imagination into them.\n\nTurning our attention to his works from 2020 and 2021, we can sense that Park Inseong gradually shifted his focus from the content of the image to the surface itself. The title of his 2021 exhibition, Hidden Surface, illustrates this transition well. The surface is the most visible place, yet it is simultaneously the place that conceals the most.\n\nWhen looking at a photograph, we usually look at the subject first. We focus on the person, space, or event, forgetting the materiality that constitutes the photograph. The texture of the paper, traces of printing, reflection of light, and thickness of the plane recede behind the image. Park Inseong brings this forgotten surface back to the forefront.\n\nStanding before his works, the viewer can no longer read the image at a single glance. The image wavers due to reflected light, and layered materials require one to step closer to see certain areas. The work seems to tell the viewer not to rush—inviting them to step back, move closer again, and alternate between what is visible and what is hidden.\n\nThis experience of slow viewing is crucial. Every day, we rapidly consume countless images. We swipe through smartphone screens, digesting news, advertisements, and photographs in mere seconds. Images appear before us and immediately vanish. Park Inseong’s works resist this speed. In front of his images, the act of seeing itself becomes a duration of time. These intentional devices continue to evolve in his subsequent works, approaching the viewer with new sensibilities.\n\nIf photography is a medium that shows reality instantaneously, Park Inseong’s work slows down that immediacy. The image is not given all at once. It reveals itself gradually, oscillating between the visible and the concealed. In this process, the viewer becomes conscious not only of the work, but of how they are seeing it.\nAbstraktes Foto and You in the Fantasy (환상 속의 그대), both held in 2022, mark a period in which this slow gaze expands into abstraction and fantasy.\n\nPhotography is a medium that deals with concrete subjects; something must be captured within it. Yet even though a subject is present in Park Inseong’s photographs, he makes it difficult to easily name it. Either we cannot clearly tell what was photographed, or even if we can, it is no longer fixed to a single meaning. The photograph begins from a concrete scene but moves toward an abstract sensation.\n\nHis abstraction might appear to be achieved by completely erasing the subject, but that is not the case. Rather, while the subject remains, its familiar function and narrative are blurred. Instead of forcing the eye onto a single focal point, it leads us to survey the surroundings. Thus, our gaze drifts into unfamiliar colors, depths, and surface movements, and the image transforms through each viewer’s individual perception. Reality does not disappear, but the way the image operates changes according to how we look at reality.\n\nBefore the title You in the Fantasy, we are led to ask who “you” refers to. It could be a figure appearing in the work, someone the artist remembers, or the viewer looking at the piece. Perhaps “you” does not exist inside the image, but emerges in the space between the image and the viewer.\n\nFantasy is not the opposite of reality; it is a different way of feeling reality. When we remember someone, we do not recall their appearance exactly as it was. We construct an image blended with their tone of voice, expressions, and the emotions of specific moments. That image may resemble the real person, yet it is simultaneously a new figure created within our own interiority.\n\nPark Inseong’s works are much the same. The scene on the surface originates from reality, but the moment it is viewed, the viewer’s memories and emotions intervene. The work begins with the artist’s experience and judgment, yet it continuously transforms into a new experience through the viewer’s gaze. The meaning of the image is not finalized by the artist’s intention; it is carried forward by the viewer. From this perspective, Park Inseong’s attitude toward his practice can be seen as deeply organic and altruistic.\n\nBeyond the Old Moon (오래된 달의 저편), held in 2023, expands this contemplation into the question of time. The moon in the title always shows only one side to the Earth. Behind the moon we see lies a part we cannot directly observe. Yet the unseen side is still part of the moon. Being invisible does not mean it does not exist.\n\nPhotography is the same. A photograph shows only one side of a scene. Outside the frame lie places and times not captured in the picture. In front of a figure in an image lies an unseen expression; beyond the landscape in an image, another landscape continues. Instead of showing everything, photography awakens us to the existence of the unshown world—and those presences continuously exert influence within our time and space, past and present.\n\nIn Park Inseong’s works, the world outside the frame plays a vital role. At times, what is unrevealed lingers in the mind longer than what is shown on the surface. A scene creates a deeper resonance when it leaves unexplained gaps rather than being completely explained. Those gaps are spaces for the viewer’s imagination. (Though it may seem slightly tangential to the current flow of this text, I would like to pause and point this out: looking back at the interpretations and analyses thus far, we can see that Park Inseong’s works are ultimately rooted in a gaze of deep love and understanding toward humanity. If one views his images with this context in mind, the concealed, rough, and seemingly cold images of his works up to 2023 will appear in a new light.)\n\nIt is also worth noting that in the works of this period, a single narrative is deconstructed, allowing multiple images and layers to coexist. Rather than attempting to explain everything through one story, different images form loose relationships with one another. Between one work and another, margins and blanks remain rather than clear conclusions.\n\nOur memories and experiences are likewise never neatly organized into a single narrative. Some memories collide with others, and seemingly unrelated scenes suddenly connect. Park Inseong’s practice mirrors this structure of memory. Rather than telling a completed story, his works allow various scenes to orbit one another and generate meaning.\n\nThis approach also resonates with our contemporary experience of images. We live amidst countless fragmented images rather than a single central one. Photographs and videos, news and advertisements, personal memories and records shaped by others’ memories constantly overlap. At times, it is difficult to distinguish what is a genuine memory from what has been transferred from someone else’s image. Park Inseong’s work translates this plural and unstable visual environment of human society onto the surface and interior of his pieces.\nIn Becoming Embellishment (2024), the relationship between image and ornament is revealed in a new way. Embellishment is often regarded as a secondary element added to an essence—the content comes first, and decoration is appended later. In Park Inseong’s work, however, embellishment is not a mere addition. The applied colors and materials alter the identity of the image and determine how the work is perceived.\n\nEmbellishment is not merely an external act to make an image look beautiful. It is a method of choosing what to emphasize and what to conceal—an attitude toward looking at a subject. We always view the world through certain colors and surfaces. Memory, too, is embellished. Over time, emotions are added to certain scenes, some are idealized or exaggerated, and uncomfortable parts of others are erased.\n\nIn Park Inseong’s works, photography and embellishment transform one another. Photography provides embellishment with traces of reality, while embellishment grants photography new sensations and depth. Neither is completely absorbed into the other. An intermediate realm is created where one cannot easily decide whether it is photography or painting, documentation or fantasy, original or transformation.\n\nThat intermediate realm may be the most crucial site of Park Inseong’s practice. He is neither trying to turn photography into painting nor trying to make painting look like photography. Rather, he shows the moment when existing boundaries waver as the two media intervene in one another. Photography is no longer simple documentation, and painting is no longer pure expression. The work is continuously generated in the space between them.\n\nThe word “Becoming” in Becoming Embellishment explains this well. The work does not appear with an already completed identity; it reveals itself in the process of becoming embellishment. The same holds true for the image. Rather than possessing a clear meaning from the outset, it becomes a meaning through the process in which materials, gaze, memory, and time overlap.\n\nFollowing Park Inseong’s practice, one comes to realize that his artistic world is ultimately a story about the “act of seeing.” How one sees matters more than what one sees. The conditions under which an image appears matter more than the image on the surface itself. The blurred over the sharp, the concealed over the revealed, and open possibility over a completed story occupy the central place.\nThe intentional devices that gradually began operating from 2021 prevent the viewer from passively consuming his works. Because the image is not completely explained, the viewer must enter the work with their own experiences. Childhood memories, old photographs, forgotten places, someone’s face, and past emotions overlap with the surface of the work. In this way, the work transitions from the artist’s image to the viewer’s image.\n\nIn Park Inseong’s practice, I see the truth that “we wish to preserve memory, yet we cannot stop memory from changing.” This traces back to his earlier works engaging with the interpretation of documentary. Connecting to the context of his past work: “Photographs are made to hold onto memory, yet the scenes within them acquire different meanings as time passes.” The act of layering resin over an image appears to be an attempt to preserve it forever, yet it is simultaneously an act of transforming that scene anew within the present gaze.\n\nTherefore, viewing Park Inseong’s work from the present perspective, it does not preserve the past intact, but shows how the past is reconstructed within the present. A photograph is a trace of the past, but the artwork is an experience of the present. The past appears frozen within the frame, yet the moment the viewer looks at it, it begins to move again.\n\nLooking back at his chronology, the early plurality leads to the floating of documentation; floating documentation discovers the hidden surface; and the hidden surface expands into abstraction and fantasy. Passing through the questions of memory and time, it arrives at a stage where embellishment and image mutually constitute one another. This trajectory is not simply a diversification of techniques. It is a process of discovering just how uncertain, yet rich, an image can be.\n\nPark Inseong does not treat the imperfection of the image as a weakness. Rather, it is precisely because it is imperfect that the image survives. An image in which everything is clearly fixed no longer moves. However, when parts are blurred, certain areas are concealed, and multiple layers overlap, the image continues to evolve within the viewer’s memory.\n\nUltimately, Park Inseong’s works speak of what remains behind the visible: what lies outside the photographic frame, the gaps in memory, the depth beneath the surface, scenes omitted from a story, and emotions difficult to name. He does not fully expose them; he simply lets us feel their presence.\n\nStanding before his works, rather than arriving at a single conclusion, we find ourselves looking again and again. What was invisible a moment ago comes into view, and what was sharp suddenly blurs. The work remains in the same place, yet our gaze is no longer what it was at first.\n\nPerhaps Park Inseong’s art always resides in the moment of transformation: the moment an image stops explaining reality and makes us experience reality anew; the moment photography shifts from record to changing memory, from memory to fantasy, and from fantasy to new sensation—the moment that lingers briefly between the visible and the invisible.\n\nThere, the image is never finished. Instead, it is continuously generated. And watching that process of generation, we come to realize that our own memories and gaze are, too, an image.\n\nI intend to continue this writing after viewing Park Inseong’s next exhibition.\n\n---\nReferences and Theoretical Notes\n\n*Please note that these references are drawn from my own personal experience and thought, and the logic has been constructed to support my argument.\n1. Walter Benjamin\nThe first figure to connect with discussions of photography and imagery is Walter Benjamin. Benjamin argued that technologies of mechanical reproduction, such as photography and film, alter the traditional “aura” of a work of art. While the uniqueness and authority of the original are shaken by reproductive technology, new modes of perception simultaneously emerge.\nPark Inseong does not simply present photography as a reproduced image; by layering acrylic and epoxy resin over the photograph, he transforms it back into a unique material object infused with his own emotions and concepts. As an already reproducible photograph is processed and altered once again, the distinction between original and reproduction becomes complex.\nFurthermore, central to Benjamin’s philosophy of history is the fragmentary image. History is experienced not as a continuous, completed narrative, but through images and ruins that suddenly flash up within the present gaze. (If you use a video editing program, it is easy to imagine this as a playback box inserting source clips suddenly popping into the brain!) In Park Inseong’s work, obscured photographs, blurred scenes, and spaces outside the frame can be understood not as a completed past, but as fragments of memory reconstructed by the present.\n2. Roland Barthes\nPark Inseong’s work is also closely connected to Roland Barthes’s theory of photography. Barthes viewed photography as a medium that points to the actual existence of a specific subject—proving “that-has-been.” In this respect, photography maintains a direct relationship with reality.\nHowever, a photograph does not remain mere evidence. Barthes termed the element that unexpectedly pricks the viewer’s emotions when looking at a photograph the punctum—not the objective information of the photograph, but a small detail that triggers the viewer’s personal memory or emotion.\nIn Park Inseong’s works, blurred scenes, concealed sections, and surface reflections and refractions can function as a kind of punctum that arrests the viewer’s gaze. While the work does not clearly explain the entire scene, it evokes the viewer’s personal memories through specific traces, gaps, and void spaces. In particular, the photographic imagery combined with visuals that seem to suggest the planet we inhabit will also offer a special resonance to cinephiles who love sci-fi narratives.\nMoreover, the photographs in Park Inseong’s works preserve a moment that has already passed while simultaneously revealing that the moment will never return. The layered surfaces over his photographs intensify this temporality. The image remains, yet the moment within it (eternity—the junction of present and past, the starting point of contradiction, etc.) has vanished.\n3. Maurice Merleau-Ponty\nMerleau-Ponty’s phenomenology is useful for understanding Park Inseong’s works. Merleau-Ponty argued that humans do not view the world through pure intellect, but relate to the world through the body. For him, seeing is not merely receiving information through the eyes, but the entire body participating in the world.\nViewed through Merleau-Ponty’s concept of seeing, Park Inseong’s works do not allow the viewer to consume the image at a single glance. Due to surface reflections, material depth, and overlapping images, the viewer must step closer or move back. The act of seeing comes to involve physical movement. (I consider this context to be a very important “essential rhythm of the viewer appreciating Park Inseong’s work,” though it cannot be forced.)\nMerleau-Ponty’s concept of “reversibility” can also be connected here. We look at an object, yet as beings situated within the world, we simultaneously experience being looked at by the object. Park Inseong’s reflective surfaces draw the viewer’s reflection into the artwork. While viewing the work, the viewer experiences their own body and gaze becoming part of the piece.\nIn addition, when conversing with Park Inseong, one often sees him meticulously contemplating the frames and exhibition spaces—elements typically considered external to the artwork. This can be interpreted as a conscious act to maximize the viewer’s immersion by considering the viewing environment. While this effort may not produce an immediately visible effect in the gallery, the surrounding environment completed through such consciousness inevitably sparks interaction with the audience. If 5 out of 100 viewers enter that realm of interactive appreciation, I consider it a success—for surprisingly few people visit museums and galleries carrying a technical contemplation of how to view art.\n4. Jacques Derrida\nPark Inseong’s work can be linked to Derrida’s concept of différance. Différance means that meaning is never completed all at once, but is endlessly deferred through differences with other signs. Likewise, no image in Park Inseong’s work immediately offers a single meaning; instead, it continually defers inferential appreciation in relation to other images, memories, and contexts, leading the viewer into a new realm of emotion. This implies a connectivity from the past held by the work, to the present of the exhibition, and toward the future—revealing Park Inseong’s worldview in approaching his art. Consequently, in his works, the image resides in an intermediate state between presence and absence, where the impulse to let go and the impulse to hold on are intermingled.\n5. Gilles Deleuze\nPark Inseong’s practice also connects to Deleuze’s concept of “becoming.” For Deleuze, what matters is not a fixed identity, but a process of continuous transformation—not what something is, but what it is becoming.\nThe word “Becoming” in the title of Park Inseong’s 2024 exhibition, Becoming Embellishment, appears directly linked to this concept. In this exhibition, embellishment is not a secondary element tacked onto a finished work, but an internalized process of transforming into a new state. As photography becomes painting, documentation becomes fantasy, and surface expands into depth, we are led to contemplate a multidimensional, cosmic space.\nDeleuze’s concept of “multiplicity” and his ideas linking time and image connect with the fragmentary elements in Park Inseong’s works, explaining the enduring image. While photography freezes a single instant, the shifting surface and the viewer’s movement place that instant back into time. I believe that revealing the flow of time through a fixed image is the core methodology of Park Inseong’s practice.\nPark Inseong’s work can be interpreted as a synesthetic art form that transforms photography from a fixed record of reality into an image continuously generated within materiality, memory, perception, and imagination."
+      }
     },
     {
       "id": "2025-lee-jinmyeong-axis",
@@ -1441,7 +1759,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "intro": "박인성의 작업은 인류가 기록을 남기는 근원적 목적과 행위 동기를 탐구하는 데서 출발한다. 사진 아카이브와 레진, 생성형 AI의 공진을 통해 기록이 물질에서 비물질로, 다시 ‘잔여’로 전이되는 문명사적 궤적을 추적하며 동시대 기록 주체의 위상을 묻는다.\n\n계명대학교와 독일 뉘른베르크 조형예술대학(자유예술 학·석사)을 졸업했으며, 대구문화예술회관 ‘올해의 청년작가’(2020)와 경주 솔거미술관(2023) 등 10회의 개인전, 중국 광동미술관(2026)·대구미술관·뉘른베르크 신식미술관 기획전에 참여했다. 작품은 국립현대미술관 정부미술은행, 대구미술관, 대구문화예술회관, 솔거미술관, 시안미술관에 소장되어 있다."
     },
     "en": {
       "name": "Park, Inseong",
@@ -1706,7 +2025,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "intro": "Park Inseong’s practice begins with an inquiry into humanity’s fundamental purposes and motives for leaving records. Through the resonance of photographic archives, epoxy resin, and generative AI, he traces the civilizational trajectory along which records shift from matter to immateriality and back into ‘residue,’ questioning the status of the contemporary recording subject.\n\nHe graduated from Keimyung University and earned his BA and MA in Fine Art (Freie Kunst) from the Academy of Fine Arts Nuremberg, Germany. He has held ten solo exhibitions—including Young Artist of the Year at Daegu Arts Center (2020) and Solgeo Art Museum, Gyeongju (2023)—and participated in group exhibitions at the Guangdong Museum of Art (2026), Daegu Art Museum, and Neues Museum Nürnberg. His works are held in public collections including the National Museum of Modern and Contemporary Art (Government Art Bank), Daegu Art Museum, Daegu Arts Center, Solgeo Art Museum, and Cian Art Museum."
     }
   },
   "exhibitions": [
@@ -1978,6 +2298,84 @@
       "pdfUrl": ""
     },
     {
+      "id": "2026-excursion-to-nanpi",
+      "series": "The Excursion to Nanpi",
+      "year": "2026",
+      "type": "Group Show",
+      "title": "The Excursion to Nanpi: Sublime of the Medium",
+      "subtitle": "남피지유(南皮之遊) : 매체의 숭고",
+      "venue": "Guangdong Museum of Art, Guangzhou, China",
+      "date": "21. Apr. - 30. Jun. 2026",
+      "coverImage": "images/exhibitions/2026_excursion_to_nanpi/view_01.jpg",
+      "desc_kr": "중국 광저우 광동미술관에서 열린 한·중 현대미술가 16인 기획전 《남피지유(南皮之遊)》. 회화, 조각, 설치, 영상을 통해 디지털 시대 동아시아 매체의 정신성과 감각의 층위를 조망합니다.",
+      "desc_en": "Group exhibition of 16 contemporary artists from Korea and China at Guangdong Museum of Art, Guangzhou, exploring media sensibility and East Asian artistic subjectivity in the digital age.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2026_excursion_to_nanpi/view_01.jpg",
+          "caption": "Installation View, The Excursion to Nanpi, Guangdong Museum of Art, Guangzhou, 2026"
+        },
+        {
+          "image": "images/exhibitions/2026_excursion_to_nanpi/view_02.jpg",
+          "caption": "Installation View, The Excursion to Nanpi, Guangdong Museum of Art, Guangzhou, 2026"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2026-sisyphus-pebble",
+      "series": "Sisyphus' Pebble",
+      "year": "2026",
+      "type": "Group Show",
+      "title": "Sisyphus' Pebble: Not compelled, but carried on",
+      "subtitle": "시지프스의 돌멩이",
+      "venue": "Wooson Gallery, Daegu, Korea",
+      "date": "03. Feb. - 12. Feb. 2026",
+      "coverImage": "images/exhibitions/2026_sisyphus_pebble/view_01.jpg",
+      "desc_kr": "대구 우손갤러리에서 열린 7인 기획전 《시지프스의 돌멩이》. 오랜 시간 축적된 실험과 시행착오 속에서 형성된 작업의 밀도를 조명합니다.",
+      "desc_en": "Group exhibition of 7 artists at Wooson Gallery, Daegu, highlighting practices built through sustained experimentation and accumulation.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2026_sisyphus_pebble/view_01.jpg",
+          "caption": "Installation View, Sisyphus' Pebble, Wooson Gallery, Daegu, 2026"
+        },
+        {
+          "image": "images/exhibitions/2026_sisyphus_pebble/view_02.jpg",
+          "caption": "Installation View, Sisyphus' Pebble, Wooson Gallery, Daegu, 2026"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2025-shared-values",
+      "series": "Shared Values",
+      "year": "2025",
+      "type": "Group Show",
+      "title": "Shared Values",
+      "subtitle": "공유된 가치",
+      "venue": "Cian Art Museum, Yeongcheon, Korea",
+      "date": "05. Dec. 2025 - 22. Mar. 2026",
+      "coverImage": "images/exhibitions/2025_shared_values/view_01.jpg",
+      "desc_kr": "영천 시안미술관에서 열린 4인 기획전 《공유된 가치》. 미술관 소장품과 전시 기록이 시간 속에서 새로운 문맥을 형성하는 과정을 다룹니다.",
+      "desc_en": "Group exhibition of 4 artists at Cian Art Museum, Yeongcheon, examining how artworks accumulate context and meaning over time within museum archives.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2025_shared_values/view_01.jpg",
+          "caption": "Installation View, Shared Values, Cian Art Museum, Yeongcheon, 2025"
+        },
+        {
+          "image": "images/exhibitions/2025_shared_values/view_02.jpg",
+          "caption": "Installation View, Shared Values, Cian Art Museum, Yeongcheon, 2025"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
       "id": "2025-residue",
       "series": "Residue",
       "year": "2025",
@@ -2190,6 +2588,58 @@
       "pdfUrl": ""
     },
     {
+      "id": "2024-visic",
+      "series": "Vi-sic",
+      "year": "2024",
+      "type": "Group Show",
+      "title": "Vi-sic : Melody of Sight",
+      "subtitle": "Kim Hyun-Sik, Lee Yong-Baek, Lim Hyun-Hee, Park In-Seong",
+      "venue": "Yoonsun Gallery, Daegu, Korea",
+      "date": "08. Mar. - 19. May 2024",
+      "coverImage": "images/exhibitions/2024_visic/view_01.jpg",
+      "desc_kr": "대구 윤선갤러리 4인전 《VIㆍSIC》. 이용백(李庸白, 1966-), 김현식(金玄植, 1965-), 임현희(任賢希, 1980-), 박인성(朴寅成, 1985-) 참여. 시각예술과 음악의 공명을 주제로 한 전시입니다.",
+      "desc_en": "Four-artist exhibition at Yoonsun Gallery, Daegu featuring Lee Yong-baek (1966-), Kim Hyun-sik (1965-), Lim Hyun-hee (1980-), and Park In-seong (朴寅成, 1985-), exploring resonance between visual art and music.",
+      "linkedEssayId": "2024-lee-jinmyeong-visic",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2024_visic/view_01.jpg",
+          "caption": "Installation View, Vi-sic : Melody of Sight, Yoonsun Gallery, Daegu, 2024"
+        },
+        {
+          "image": "images/exhibitions/2024_visic/view_02.jpg",
+          "caption": "Installation View, Vi-sic : Melody of Sight, Yoonsun Gallery, Daegu, 2024"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2023-the-other-side",
+      "series": "The Other Side",
+      "year": "2023",
+      "type": "Group Show",
+      "title": "The Other Side",
+      "subtitle": "너머 · Kim Ryang-Hee, Kim Jae-Yoo, Park In-Seong, Baek Da-Rae, Song Seok-Woo",
+      "venue": "Eoul Art Center, Daegu, Korea",
+      "date": "20. Nov. - 30. Dec. 2023",
+      "coverImage": "images/exhibitions/2023_the_other_side/view_01.jpg",
+      "desc_kr": "대구 어울아트센터 기획전 《너머(The Other Side)》. 5인의 작가가 보이는 표면 너머의 실재와 재현 방식을 탐구했습니다.",
+      "desc_en": "Five-artist exhibition at Eoul Art Center, Daegu, examining modes of representation and reality beyond visible surfaces.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2023_the_other_side/view_01.jpg",
+          "caption": "Installation View, The Other Side, Eoul Art Center, Daegu, 2023"
+        },
+        {
+          "image": "images/exhibitions/2023_the_other_side/view_02.jpg",
+          "caption": "Installation View, The Other Side, Eoul Art Center, Daegu, 2023"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
       "id": "2023-jenseits-vom-alten-mond",
       "series": "Jenseits vom alten Mond",
       "year": "2023",
@@ -2261,12 +2711,476 @@
         }
       ],
       "pdfUrl": "https://drive.google.com/file/d/1k9qouigtvsWJGimmoFtuNBkLicHyMyqo/view"
+    },
+    {
+      "id": "2022-you-in-the-fantasy",
+      "series": "You: in the fantasy",
+      "year": "2022",
+      "type": "Solo Show",
+      "title": "환상 속의 그대 (You: in the fantasy)",
+      "subtitle": "Park Inseong Solo Exhibition",
+      "venue": "Artspace Link, Busan, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2022_you_in_the_fantasy/view_01.jpg",
+      "desc_kr": "부산 아트스페이스 링크에서 열린 박인성 개인전 《환상 속의 그대》. 현실에서 비롯된 장면 위에 관람자의 기억과 감정이 개입하며 변주되는 이미지의 층위를 선보였습니다.",
+      "desc_en": "Solo exhibition 'You: in the fantasy' at Artspace Link, Busan, exploring how photographic imagery shifts between reality and the viewer's memory and perception.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2022_you_in_the_fantasy/view_01.jpg",
+          "caption": "Installation View, You: in the fantasy, Artspace Link, Busan, 2022"
+        },
+        {
+          "image": "images/exhibitions/2022_you_in_the_fantasy/view_02.jpg",
+          "caption": "Installation View, You: in the fantasy, Artspace Link, Busan, 2022"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2022-abstraktes-foto",
+      "series": "Abstraktes Foto",
+      "year": "2022",
+      "type": "Solo Show",
+      "title": "Abstraktes Foto",
+      "subtitle": "Abstract Photo · Park Inseong Solo Exhibition",
+      "venue": "Inyoung Gallery, Seoul, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2022_abstraktes_foto/view_01.jpg",
+      "desc_kr": "서울 인영 갤러리에서 열린 박인성 개인전 《Abstraktes Foto》. 구체적인 사진적 대상에서 출발해 추상적 감각과 표면의 깊이로 확장되는 작업을 선보였습니다.",
+      "desc_en": "Solo exhibition 'Abstract Photo (Abstraktes Foto)' at Inyoung Gallery, Seoul, extending photographic imagery toward abstract surface and depth.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2022_abstraktes_foto/view_01.jpg",
+          "caption": "Installation View, Abstraktes Foto, Inyoung Gallery, Seoul, 2022"
+        },
+        {
+          "image": "images/exhibitions/2022_abstraktes_foto/view_02.jpg",
+          "caption": "Installation View, Abstraktes Foto, Inyoung Gallery, Seoul, 2022"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2022-witches-escaping-the-march",
+      "series": "Witches escaping the march",
+      "year": "2022",
+      "type": "Group Show",
+      "title": "집회를 벗어난 마녀들 (Witches escaping the march)",
+      "subtitle": "2022 시안미술관 특별기획전시 · 김일지, 박인성, 안효찬, 임도",
+      "venue": "Cian Art Museum, Yeongcheon, Korea",
+      "date": "19. Nov. - 31. Dec. 2022",
+      "coverImage": "images/exhibitions/2022_witches_escaping_the_march/view_01.jpg",
+      "desc_kr": "영천 시안미술관 제1·2·3전시실에서 열린 특별기획전 《집회를 벗어난 마녀들》. 김일지, 박인성, 안효찬, 임도 4인이 참여했습니다.",
+      "desc_en": "Special group exhibition 'Witches escaping the march' at Cian Art Museum, Yeongcheon, featuring four artists: Kim Ilji, Park Inseong, Ahn Hyochan, and Lim Do.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2022_witches_escaping_the_march/view_01.jpg",
+          "caption": "Installation View, Witches escaping the march, Cian Art Museum, Yeongcheon, 2022"
+        },
+        {
+          "image": "images/exhibitions/2022_witches_escaping_the_march/view_02.jpg",
+          "caption": "Installation View, Witches escaping the march, Cian Art Museum, Yeongcheon, 2022"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2022-minus",
+      "series": "Minus",
+      "year": "2022",
+      "type": "Group Show",
+      "title": "Minus",
+      "subtitle": "Yoonsun Gallery Group Exhibition",
+      "venue": "Yoonsun Gallery, Daegu, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2022_minus/view_01.jpg",
+      "desc_kr": "대구 윤선갤러리에서 열린 기획전 《Minus》 참여.",
+      "desc_en": "Group exhibition 'Minus' at Yoonsun Gallery, Daegu.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2022_minus/view_01.jpg",
+          "caption": "Installation View, Minus, Yoonsun Gallery, Daegu, 2022"
+        },
+        {
+          "image": "images/exhibitions/2022_minus/view_02.jpg",
+          "caption": "Installation View, Minus, Yoonsun Gallery, Daegu, 2022"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2022-cian-residency",
+      "series": "Cian Art Museum Residency",
+      "year": "2022",
+      "type": "Residency",
+      "title": "시안미술관 레지던시 입주작가",
+      "subtitle": "Artist-in-Residence Program",
+      "venue": "Cian Art Museum, Yeongcheon, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2022_cian_residency/view_01.jpg",
+      "desc_kr": "영천 시안미술관 레지던시 입주작가로 참여해 진행한 작업실 및 결과 전시 기록입니다.",
+      "desc_en": "Studio and exhibition documentation from the Artist-in-Residence program at Cian Art Museum, Yeongcheon.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2022_cian_residency/view_01.jpg",
+          "caption": "Residency View, Cian Art Museum, Yeongcheon, 2022"
+        },
+        {
+          "image": "images/exhibitions/2022_cian_residency/view_02.jpg",
+          "caption": "Residency View, Cian Art Museum, Yeongcheon, 2022"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2021-hidden-surface",
+      "series": "Hidden Surface",
+      "year": "2021",
+      "type": "Solo Show",
+      "title": "Hidden Surface",
+      "subtitle": "Park Inseong Solo Exhibition",
+      "venue": "Hidden Space, Daegu, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2021_hidden_surface/view_01.jpg",
+      "desc_kr": "대구 히든 스페이스에서 열린 박인성 개인전 《Hidden Surface》. 이미지의 내용보다 표면 자체와 가려진 층위에 주목하며, 레진과 빛의 반사를 통한 느린 관람의 시간을 탐구했습니다.",
+      "desc_en": "Solo exhibition 'Hidden Surface' at Hidden Space, Daegu, focusing on the photographic surface itself and concealed visual layers.",
+      "linkedEssayId": "2021-lee-jinmyeong-hidden",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2021_hidden_surface/view_01.jpg",
+          "caption": "Installation View, Hidden Surface, Hidden Space, Daegu, 2021"
+        },
+        {
+          "image": "images/exhibitions/2021_hidden_surface/view_02.jpg",
+          "caption": "Installation View, Hidden Surface, Hidden Space, Daegu, 2021"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2021-dummies",
+      "series": "Dummies",
+      "year": "2021",
+      "type": "Group Show",
+      "title": "Dummies",
+      "subtitle": "Group Exhibition",
+      "venue": "Pil Seung Sa, Seoul, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2021_dummies/view_01.jpg",
+      "desc_kr": "서울 필승사에서 열린 기획전 《Dummies》 참여.",
+      "desc_en": "Group exhibition 'Dummies' at Pil Seung Sa, Seoul.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2021_dummies/view_01.jpg",
+          "caption": "Installation View, Dummies, Pil Seung Sa, Seoul, 2021"
+        },
+        {
+          "image": "images/exhibitions/2021_dummies/view_02.jpg",
+          "caption": "Installation View, Dummies, Pil Seung Sa, Seoul, 2021"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2020-live-forever-as-it-is",
+      "series": "Live forever as it is",
+      "year": "2020",
+      "type": "Solo Show",
+      "title": "삶이여 있는 그대로 영원하라 (Live forever as it is)",
+      "subtitle": "2020 올해의 청년작가展 · Park Inseong",
+      "venue": "Daegu Arts Center, Daegu, Korea",
+      "date": "16. Jul. - 22. Aug. 2020",
+      "coverImage": "images/exhibitions/2020_live_forever_as_it_is/view_01.jpg",
+      "desc_kr": "대구문화예술회관 미술관 3전시실에서 열린 '2020 올해의 청년작가' 선정 개인전 《삶이여 있는 그대로 영원하라》. 사진의 사실성에서 구조와 표면으로 확장되는 조형 실험을 선보였습니다.",
+      "desc_en": "Solo exhibition 'Live forever as it is' at Daegu Arts Center (Exhibition Hall 3) as a recipient of the 2020 Young Artist of the Year award.",
+      "linkedEssayId": "2020-moon-hyejin",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2020_live_forever_as_it_is/view_01.jpg",
+          "caption": "Installation View, Live forever as it is, Daegu Arts Center, Daegu, 2020"
+        },
+        {
+          "image": "images/exhibitions/2020_live_forever_as_it_is/view_02.jpg",
+          "caption": "Installation View, Live forever as it is, Daegu Arts Center, Daegu, 2020"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2020-hope-drawing-project",
+      "series": "Hope Drawing Project",
+      "year": "2020",
+      "type": "Group Show",
+      "title": "희망 드로잉 프로젝트",
+      "subtitle": "2020 《새로운 연대》 전시 연계 프로그램",
+      "venue": "Daegu Art Museum, Daegu, Korea",
+      "date": "16. Jun. - 13. Sep. 2020",
+      "coverImage": "images/exhibitions/2020_hope_drawing_project/view_01.jpg",
+      "desc_kr": "대구미술관 1전시실에서 열린 2020 《새로운 연대》 전시 연계 프로그램 《희망 드로잉 프로젝트》 참여.",
+      "desc_en": "Participated in the 'Hope Drawing Project' held at Exhibition Hall 1, Daegu Art Museum, Daegu.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2020_hope_drawing_project/view_01.jpg",
+          "caption": "Installation View, Hope Drawing Project, Daegu Art Museum, Daegu, 2020"
+        },
+        {
+          "image": "images/exhibitions/2020_hope_drawing_project/view_02.jpg",
+          "caption": "Installation View, Hope Drawing Project, Daegu Art Museum, Daegu, 2020"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2020-crossed-eyes",
+      "series": "Crossed Eyes",
+      "year": "2020",
+      "type": "Group Show",
+      "title": "교차된 시선 (Crossed Eyes)",
+      "subtitle": "Group Exhibition",
+      "venue": "Daegu Art Factory, Daegu, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2020_crossed_eyes/view_01.jpg",
+      "desc_kr": "대구예술발전소 기획전 《교차된 시선》 참여.",
+      "desc_en": "Group exhibition 'Crossed Eyes' at Daegu Art Factory, Daegu.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2020_crossed_eyes/view_01.jpg",
+          "caption": "Installation View, Crossed Eyes, Daegu Art Factory, Daegu, 2020"
+        },
+        {
+          "image": "images/exhibitions/2020_crossed_eyes/view_02.jpg",
+          "caption": "Installation View, Crossed Eyes, Daegu Art Factory, Daegu, 2020"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2019-floated-documentary",
+      "series": "Floated Documentary",
+      "year": "2019",
+      "type": "Solo Show",
+      "title": "Floated Documentary",
+      "subtitle": "Park Inseong Solo Exhibition",
+      "venue": "Eul Gallery, Daegu, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2019_floated_documentary/view_01.jpg",
+      "desc_kr": "대구 을 갤러리에서 열린 박인성 개인전 《Floated Documentary》. 아날로그 필름의 물리성과 디지털 변환의 교차점에서 고정되지 않고 부유하는 기록(다큐멘터리)의 속성을 탐구했습니다.",
+      "desc_en": "Solo exhibition 'Floated Documentary' at Eul Gallery, Daegu, examining the physicality of analog film and the fluid nature of documentary records across analog and digital media.",
+      "linkedEssayId": "2019-shin-boseul",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2019_floated_documentary/view_01.jpg",
+          "caption": "Installation View, Floated Documentary, Eul Gallery, Daegu, 2019"
+        },
+        {
+          "image": "images/exhibitions/2019_floated_documentary/view_02.jpg",
+          "caption": "Installation View, Floated Documentary, Eul Gallery, Daegu, 2019"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2019-road-show-shanghai",
+      "series": "Road Show",
+      "year": "2019",
+      "type": "Group Show",
+      "title": "로드쇼: 상하이에서 충칭까지 (Road Show: From Shanghai to Chongqing)",
+      "subtitle": "Total Museum of Art / Shanghai Korean Cultural Center",
+      "venue": "Shanghai Korean Cultural Center, Shanghai, China",
+      "date": "",
+      "coverImage": "images/exhibitions/2019_road_show_shanghai/view_01.jpg",
+      "desc_kr": "토탈미술관과 주상하이한국문화원이 주최한 《로드쇼: 상하이에서 충칭까지》 참여.",
+      "desc_en": "Group exhibition 'Road Show: From Shanghai to Chongqing' organized by Total Museum of Art and Shanghai Korean Cultural Center.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2019_road_show_shanghai/view_01.jpg",
+          "caption": "Installation View, Road Show: From Shanghai to Chongqing, Shanghai, 2019"
+        },
+        {
+          "image": "images/exhibitions/2019_road_show_shanghai/view_02.jpg",
+          "caption": "Installation View, Road Show: From Shanghai to Chongqing, Shanghai, 2019"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2019-gimhae-biennale",
+      "series": "Gimhae Biennale",
+      "year": "2019",
+      "type": "Group Show",
+      "title": "김해 비엔날레 국제 미술제",
+      "subtitle": "Gimhae Biennale International Art Festival",
+      "venue": "Gimhae Arts Center, Gimhae, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2019_gimhae_biennale/view_01.jpg",
+      "desc_kr": "김해문화의전당에서 열린 《김해 비엔날레 국제 미술제》 참여.",
+      "desc_en": "Participated in the Gimhae Biennale International Art Festival at Gimhae Arts Center, Gimhae.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2019_gimhae_biennale/view_01.jpg",
+          "caption": "Installation View, Gimhae Biennale International Art Festival, Gimhae, 2019"
+        },
+        {
+          "image": "images/exhibitions/2019_gimhae_biennale/view_02.jpg",
+          "caption": "Installation View, Gimhae Biennale International Art Festival, Gimhae, 2019"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2019-daegu-art-factory",
+      "series": "Daegu Art Factory Residency",
+      "year": "2019",
+      "type": "Residency",
+      "title": "대구 예술 발전소 장기 입주작가",
+      "subtitle": "Long-term Artist-in-Residence Program",
+      "venue": "Daegu Art Factory, Daegu, Korea",
+      "date": "",
+      "coverImage": "images/exhibitions/2019_daegu_art_factory/view_01.jpg",
+      "desc_kr": "대구예술발전소 장기 입주작가로 활동하며 진행한 오픈 스튜디오 및 전시 전경 기록입니다.",
+      "desc_en": "Open studio and exhibition documentation from the long-term residency program at Daegu Art Factory, Daegu.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2019_daegu_art_factory/view_01.jpg",
+          "caption": "Residency & Open Studio View, Daegu Art Factory, Daegu, 2019"
+        },
+        {
+          "image": "images/exhibitions/2019_daegu_art_factory/view_02.jpg",
+          "caption": "Residency & Open Studio View, Daegu Art Factory, Daegu, 2019"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2018-motion-art-festival",
+      "series": "Motion Art Film Awards Festival",
+      "year": "2018",
+      "type": "Group Show",
+      "title": "Motion Art Film Awards Festival",
+      "subtitle": "Selected Artist Screening & Exhibition",
+      "venue": "Schwert, Germany",
+      "date": "",
+      "coverImage": "images/exhibitions/2018_motion_art_festival/view_01.jpg",
+      "desc_kr": "독일 슈베어트에서 열린 《Motion Art 필름 수상 페스티벌》 선정 작가로 참여했습니다.",
+      "desc_en": "Participated as a selected artist at the Motion Art Film Awards Festival in Schwert, Germany.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2018_motion_art_festival/view_01.jpg",
+          "caption": "Exhibition / Screening View, Motion Art Film Awards Festival, Schwert, 2018"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2017-das-ist-plural",
+      "series": "Das ist Plural",
+      "year": "2017",
+      "type": "Solo Show",
+      "title": "Das ist Plural",
+      "subtitle": "Park Inseong Solo Exhibition",
+      "venue": "Edel Extra, Nuremberg, Germany",
+      "date": "",
+      "coverImage": "images/exhibitions/2017_das_ist_plural/view_01.jpg",
+      "desc_kr": "독일 뉘른베르크 Edel Extra에서 열린 첫 개인전 《Das ist Plural》. 하나의 이미지 안에 공존하는 복수의 시간과 시선, 다층적 해석의 가능성을 탐구했습니다.",
+      "desc_en": "First solo exhibition in Germany, 'Das ist Plural' at Edel Extra, Nuremberg, exploring the multiplicity of time, perspective, and interpretation within a single image.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2017_das_ist_plural/view_01.jpg",
+          "caption": "Installation View, Das ist Plural, Edel Extra, Nuremberg, 2017"
+        },
+        {
+          "image": "images/exhibitions/2017_das_ist_plural/view_02.jpg",
+          "caption": "Installation View, Das ist Plural, Edel Extra, Nuremberg, 2017"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2017-uturn",
+      "series": "U-Turn",
+      "year": "2017",
+      "type": "Group Show",
+      "title": "U-Turn",
+      "subtitle": "Group Exhibition",
+      "venue": "Borgo Ensemble, Nuremberg, Germany",
+      "date": "",
+      "coverImage": "images/exhibitions/2017_uturn/view_01.jpg",
+      "desc_kr": "독일 뉘른베르크 Borgo Ensemble에서 열린 기획전 《U-Turn》 참여.",
+      "desc_en": "Group exhibition 'U-Turn' at Borgo Ensemble, Nuremberg, Germany.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2017_uturn/view_01.jpg",
+          "caption": "Installation View, U-Turn, Borgo Ensemble, Nuremberg, 2017"
+        },
+        {
+          "image": "images/exhibitions/2017_uturn/view_02.jpg",
+          "caption": "Installation View, U-Turn, Borgo Ensemble, Nuremberg, 2017"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
+    },
+    {
+      "id": "2017-hyperstition",
+      "series": "Hyperstition",
+      "year": "2017",
+      "type": "Group Show",
+      "title": "Hyperstition",
+      "subtitle": "Group Exhibition",
+      "venue": "Lite Haus Projektraum, Berlin, Germany",
+      "date": "",
+      "coverImage": "images/exhibitions/2017_hyperstition/view_01.jpg",
+      "desc_kr": "독일 베를린 Lite Haus Projektraum에서 열린 기획전 《Hyperstition》 참여.",
+      "desc_en": "Group exhibition 'Hyperstition' at Lite Haus Projektraum, Berlin, Germany.",
+      "linkedEssayId": "",
+      "installationViews": [
+        {
+          "image": "images/exhibitions/2017_hyperstition/view_01.jpg",
+          "caption": "Installation View, Hyperstition, Lite Haus Projektraum, Berlin, 2017"
+        },
+        {
+          "image": "images/exhibitions/2017_hyperstition/view_02.jpg",
+          "caption": "Installation View, Hyperstition, Lite Haus Projektraum, Berlin, 2017"
+        }
+      ],
+      "videos": [],
+      "pdfUrl": ""
     }
   ]
 }/* __SITE_DATA_END__ */;
 
     const NAV_ITEMS = [
-      { id: 'home', label: 'PARK INSEONG' },
+      { id: 'home', label: 'NEWS' },
       { id: 'project', label: 'PROJECT' },
       { id: 'texts', label: 'TEXTS' },
       { id: 'publication', label: 'PUBLICATION' },
@@ -2280,7 +3194,9 @@
       projectMode: 'exhibitions',
       activeExhibitionId: null,
       exhDescLang: 'kr',
-      exhGalleryMode: 'grid',
+      exhTypeFilter: 'All',
+      newsYear: 'All',
+      exhGalleryMode: 'slider',
       exhSliderIndex: 0,
       projectSeries: 'All',
       textCategory: '전체',
@@ -2616,18 +3532,90 @@
     }
 
     function formatEditorialText(rawText) {
-      const parts = rawText.replace(/\r\n/g, '\n').split(/\n---\n/);
+      const TAG_RE = /^\s*\[(왼쪽|가운데|오른쪽|양쪽|들여쓰기|전체들여쓰기|인용|left|center|right|justify|indent|block-indent|quote)\]\s*/i;
+      const ALIGN_MAP = {
+        '왼쪽': 'align-left', 'left': 'align-left',
+        '가운데': 'align-center', 'center': 'align-center',
+        '오른쪽': 'align-right', 'right': 'align-right',
+        '양쪽': 'align-justify', 'justify': 'align-justify'
+      };
+      const INDENT_MAP = {
+        '들여쓰기': 'para-indent', 'indent': 'para-indent',
+        '전체들여쓰기': 'para-block-indent', '인용': 'para-block-indent',
+        'block-indent': 'para-block-indent', 'quote': 'para-block-indent'
+      };
+
+      function formatInlineRich(rawStr) {
+        let s = escapeHtml(rawStr);
+        s = s.replace(/\*\*\*(\S(?:[^\n*]*?\S)?)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*(\S(?:[^\n*]*?\S)?)\*\*/g, (m, inner) => {
+          if (/^\*+$/.test(inner)) return m;
+          return `<strong>${inner}</strong>`;
+        });
+        s = s.replace(/(^|[^*])\*(\S(?:[^\n*]*?\S)?)\*(?!\*)/g, '$1<em>$2</em>');
+        return s.replace(/\n/g, '<br />');
+      }
+
+      function parseFormattedBlock(rawBlock) {
+        let text = rawBlock.trim();
+        let alignCls = '';
+        let indentCls = '';
+        let guard = 0;
+        while (guard++ < 6) {
+          const m = text.match(TAG_RE);
+          if (!m) break;
+          const key = m[1].toLowerCase();
+          if (ALIGN_MAP[key]) alignCls = ALIGN_MAP[key];
+          if (INDENT_MAP[key]) indentCls = INDENT_MAP[key];
+          text = text.slice(m[0].length);
+        }
+        if (text.startsWith('■')) {
+          let afterSym = text.slice(1).trimStart();
+          let g2 = 0;
+          while (g2++ < 6) {
+            const m2 = afterSym.match(TAG_RE);
+            if (!m2) break;
+            const k2 = m2[1].toLowerCase();
+            if (!alignCls && ALIGN_MAP[k2]) alignCls = ALIGN_MAP[k2];
+            if (!indentCls && INDENT_MAP[k2]) indentCls = INDENT_MAP[k2];
+            afterSym = afterSym.slice(m2[0].length);
+          }
+          text = '■ ' + afterSym;
+          const cls = [alignCls, indentCls].filter(Boolean).join(' ');
+          return `<h3${cls ? ` class="${cls}"` : ''}>${formatInlineRich(text)}</h3>`;
+        }
+        if (text.startsWith('•')) {
+          const cls = ['essay-bullet', alignCls, indentCls].filter(Boolean).join(' ');
+          return `<p class="${cls}">${formatInlineRich(text)}</p>`;
+        }
+        const cls = [alignCls, indentCls].filter(Boolean).join(' ');
+        return `<p${cls ? ` class="${cls}"` : ''}>${formatInlineRich(text)}</p>`;
+      }
+
+      const parts = String(rawText || '').replace(/\r\n/g, '\n').split(/\n---\n/);
       const mainPart = parts[0] || '';
       const footPart = parts.slice(1).join('\n---\n').trim();
-      const blocks = mainPart.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
-      let html = blocks.map(block => {
-        if (block.startsWith('■')) return `<h3>${escapeHtml(block)}</h3>`;
-        if (block.startsWith('•')) return `<p class="essay-bullet">${escapeHtml(block).replace(/\n/g, '<br />')}</p>`;
-        return `<p>${escapeHtml(block).replace(/\n/g, '<br />')}</p>`;
-      }).join('');
+
+      const rawBlocks = mainPart.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      const blocks = [];
+      rawBlocks.forEach(rb => {
+        const lines = rb.split('\n');
+        let cur = [];
+        lines.forEach((line, li) => {
+          if (li > 0 && TAG_RE.test(line)) {
+            if (cur.length) blocks.push(cur.join('\n'));
+            cur = [line];
+          } else {
+            cur.push(line);
+          }
+        });
+        if (cur.length) blocks.push(cur.join('\n'));
+      });
+
+      let html = blocks.map(parseFormattedBlock).join('');
       if (footPart) {
         const notes = footPart.split(/\n+/).map(n => n.trim()).filter(Boolean);
-        html += `<div class="reader-footnotes">${notes.map(n => `<p>${escapeHtml(n)}</p>`).join('')}</div>`;
+        html += `<div class="reader-footnotes">${notes.map(parseFormattedBlock).join('')}</div>`;
       }
       return html;
     }
@@ -2653,13 +3641,18 @@
     }
 
     function renderHome() {
-      const years = [...new Set(SITE_DATA.homeFeed.map(item => item.year))];
-      let lbCounter = 0;
+      const allYears = [...new Set(SITE_DATA.homeFeed.map(item => item.year))].sort((a, b) => Number(b) - Number(a));
+      if (state.newsYear !== 'All' && !allYears.includes(state.newsYear)) state.newsYear = 'All';
+      const years = state.newsYear === 'All' ? allYears : [state.newsYear];
+
+      const yearBtns = ['All', ...allYears].map(y => `
+        <button class="pill-btn ${state.newsYear === y ? 'active' : ''}" data-news-year="${escapeHtml(y)}">${y === 'All' ? 'All' : escapeHtml(y)}</button>
+      `).join('');
 
       const sectionsHtml = years.map(year => {
         const items = SITE_DATA.homeFeed.filter(i => i.year === year);
         const cards = items.map(item => {
-          const idx = lbCounter++;
+          const idx = SITE_DATA.homeFeed.indexOf(item);
           const expanded = state.expandedHome[item.id] || null;
           return `
             <article class="feed-card" data-home-id="${item.id}">
@@ -2676,6 +3669,7 @@
                   <button class="pill-btn ${expanded === 'kr' ? 'active' : ''}" data-home-toggle="${item.id}" data-lang="kr">[자세히]</button>
                   <button class="pill-btn ${expanded === 'en' ? 'active' : ''}" data-home-toggle="${item.id}" data-lang="en">[More]</button>
                   ${item.linkedExhibitionId ? `<button class="pill-btn" data-open-exhibition="${escapeHtml(item.linkedExhibitionId)}">전시·전경 보기 →</button>` : ''}
+                  ${item.tag === '[Publication]' ? `<button class="pill-btn" data-nav="publication">도록·PDF 보기 →</button>` : ''}
                   ${item.linkedEssayId ? `<button class="pill-btn" data-open-essay="${escapeHtml(item.linkedEssayId)}">평론·서문 전문 →</button>` : ''}
                 </div>
               </div>
@@ -2691,7 +3685,14 @@
         `;
       }).join('');
 
-      appEl.innerHTML = sectionsHtml;
+      appEl.innerHTML = `
+        <div class="page-header">
+          <h1 class="page-title">NEWS</h1>
+          <div class="page-desc">2017 – 2026 Archive (${SITE_DATA.homeFeed.length})</div>
+        </div>
+        <div class="filter-bar">${yearBtns}</div>
+        ${sectionsHtml}
+      `;
 
       Object.entries(state.expandedHome).forEach(async ([id, lang]) => {
         if (!lang) return;
@@ -2728,14 +3729,32 @@
       ` : `<div class="page-desc">${SITE_DATA.projects.length} works</div>`;
 
       if (mode === 'exhibitions') {
-        const cardsHtml = exhibitions.map((exh) => {
+        const typeOrder = ['Solo Show', 'Group Show', 'Residency'];
+        const foundTypes = [...new Set(exhibitions.map(e => (e.type || '').trim()).filter(Boolean))];
+        foundTypes.sort((a, b) => {
+          const ia = typeOrder.indexOf(a), ib = typeOrder.indexOf(b);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+        const typeFilters = ['All', ...foundTypes];
+        if (!typeFilters.includes(state.exhTypeFilter)) state.exhTypeFilter = 'All';
+
+        const filteredExhs = state.exhTypeFilter === 'All'
+          ? exhibitions
+          : exhibitions.filter(e => (e.type || '').trim() === state.exhTypeFilter);
+
+        const typeFilterHtml = typeFilters.map(t => {
+          const cnt = t === 'All' ? exhibitions.length : exhibitions.filter(e => (e.type || '').trim() === t).length;
+          return `<button class="pill-btn ${state.exhTypeFilter === t ? 'active' : ''}" data-exh-type="${escapeHtml(t)}">${escapeHtml(t)} (${cnt})</button>`;
+        }).join('');
+
+        const cardsHtml = filteredExhs.map((exh) => {
           const cover = getExhibitionCover(exh);
           const viewsCount = (exh.installationViews || []).length;
           const videosCount = (exh.videos || []).filter(v => v.url && parseVideoEmbed(v.url)).length;
           const worksCount = getExhibitionWorks(exh).length;
           const summaryParts = [`전경 ${viewsCount}장`];
           if (videosCount > 0) summaryParts.push(`영상 ${videosCount}편`);
-          summaryParts.push(`작품 ${worksCount}점`);
+          if (worksCount > 0) summaryParts.push(`작품 ${worksCount}점`);
 
           return `
             <article class="exhibition-card" data-open-exhibition="${escapeHtml(exh.id)}">
@@ -2749,10 +3768,10 @@
               </div>
               <div class="exhibition-card-meta">${escapeHtml(exh.year)}${exh.type ? ` · ${escapeHtml(exh.type)}` : ''}</div>
               <h2 class="exhibition-card-title">${escapeHtml(exh.title)}</h2>
-              <div class="exhibition-card-sub">${escapeHtml(exh.venue || exh.subtitle || '')}</div>
+              <div class="exhibition-card-sub">${escapeHtml([exh.venue, exh.date].filter(Boolean).join(' · ') || exh.subtitle || '')}</div>
               <div class="exhibition-card-foot">
                 <span>${summaryParts.join(' · ')}</span>
-                <span>전시 안내 보기 →</span>
+                <span>전시 전경 보기 →</span>
               </div>
             </article>
           `;
@@ -2763,6 +3782,7 @@
             <h1 class="page-title">PROJECT</h1>
             ${modeSwitcher}
           </div>
+          <div class="filter-bar">${typeFilterHtml}</div>
           <div class="exhibition-grid">${cardsHtml}</div>
         `;
         return;
@@ -2812,57 +3832,40 @@
       let galleryHtml = '';
       if (views.length > 0) {
         if (state.exhSliderIndex >= views.length) state.exhSliderIndex = 0;
+        const cur = views[state.exhSliderIndex];
+        const curIdx = state.exhSliderIndex;
+        const hasMulti = views.length > 1;
+        const thumbsHtml = hasMulti ? views.map((v, ti) => `
+          <button class="slider-thumb ${ti === curIdx ? 'active' : ''}" data-slider-goto="${ti}" aria-label="View ${ti + 1}">
+            <img src="${escapeHtml(v.image)}" alt="" onerror="this.style.display='none'; this.parentElement.textContent='${ti + 1}';" />
+          </button>
+        `).join('') : '';
 
-        let galleryBody = '';
-        if (state.exhGalleryMode === 'slider') {
-          const cur = views[state.exhSliderIndex];
-          const curIdx = state.exhSliderIndex;
-          const thumbsHtml = views.map((v, ti) => `
-            <button class="slider-thumb ${ti === curIdx ? 'active' : ''}" data-slider-goto="${ti}" aria-label="View ${ti + 1}">
-              <img src="${escapeHtml(v.image)}" alt="" onerror="this.style.display='none'; this.parentElement.textContent='${ti + 1}';" />
-            </button>
-          `).join('');
-
-          galleryBody = `
+        galleryHtml = `
+          <section class="install-gallery-wrap">
+            <div class="section-bar">
+              <h2 class="section-bar-title">Exhibition Views <span style="font-weight:400; color:var(--ink-muted); letter-spacing:0.04em; margin-left:6px;">(${curIdx + 1} / ${views.length})</span></h2>
+              ${hasMulti ? `
+                <div class="section-bar-right">
+                  <button class="pill-btn" data-slider-step="-1">← 이전</button>
+                  <button class="pill-btn" data-slider-step="1">다음 →</button>
+                </div>
+              ` : ''}
+            </div>
             <div class="slider-stage">
               ${mediaFrameHtml(cur.image, cur.caption || exh.title, 'exh-views', curIdx)}
+              ${hasMulti ? `
+                <button class="slider-arrow prev" data-slider-step="-1" aria-label="Previous view">‹</button>
+                <button class="slider-arrow next" data-slider-step="1" aria-label="Next view">›</button>
+              ` : ''}
             </div>
             <div class="slider-controls">
               <div class="slider-caption-wrap">
                 <span class="slider-counter">${curIdx + 1} / ${views.length}</span>
                 <span>${escapeHtml(cur.caption || '')}</span>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button class="pill-btn" data-slider-step="-1">← 이전</button>
-                <button class="pill-btn" data-slider-step="1">다음 →</button>
-              </div>
             </div>
-            <div class="slider-thumbs">${thumbsHtml}</div>
-          `;
-        } else {
-          const useHero = views.length >= 3;
-          galleryBody = `
-            <div class="install-grid">
-              ${views.map((v, vi) => `
-                <figure class="install-item ${useHero && vi === 0 ? 'hero' : ''}">
-                  ${mediaFrameHtml(v.image, v.caption || `${exh.title} — View ${vi + 1}`, 'exh-views', vi)}
-                  ${v.caption ? `<figcaption class="install-caption">${escapeHtml(v.caption)}</figcaption>` : ''}
-                </figure>
-              `).join('')}
-            </div>
-          `;
-        }
-
-        galleryHtml = `
-          <section class="install-gallery-wrap">
-            <div class="section-bar">
-              <h2 class="section-bar-title">Exhibition Views <span style="font-weight:400; color:var(--ink-muted); letter-spacing:0.04em; margin-left:6px;">(${views.length})</span></h2>
-              <div class="section-bar-right">
-                <button class="pill-btn ${state.exhGalleryMode === 'grid' ? 'active' : ''}" data-exh-gallery-mode="grid">그리드</button>
-                <button class="pill-btn ${state.exhGalleryMode === 'slider' ? 'active' : ''}" data-exh-gallery-mode="slider">슬라이드</button>
-              </div>
-            </div>
-            ${galleryBody}
+            ${thumbsHtml ? `<div class="slider-thumbs">${thumbsHtml}</div>` : ''}
           </section>
         `;
       }
@@ -2901,7 +3904,7 @@
 
       appEl.innerHTML = `
         <div class="reader-top">
-          <button class="pill-btn" data-nav="project">← PROJECT 목록으로</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="pill-btn" data-nav="project">← PROJECT 목록으로</button><button class="pill-btn" data-nav="home">NEWS 아카이브</button></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             ${exh.linkedEssayId ? `<button class="pill-btn" data-open-essay="${escapeHtml(exh.linkedEssayId)}">평론·서문 전문 →</button>` : ''}
             ${exh.pdfUrl && parsePdfEmbed(exh.pdfUrl) ? `<button class="pill-btn" data-open-pdf-url="${escapeHtml(exh.pdfUrl)}" data-open-pdf-title="${escapeHtml(exh.title + ' — 도록·리플렛 PDF')}">도록·리플렛 PDF 보기</button>` : ''}
@@ -3166,11 +4169,18 @@
           <h2 class="bio-name">${escapeHtml(bio.name)} <span style="font-size:0.92rem; color:var(--ink-muted); font-weight:400;">(${escapeHtml(bio.birth)})</span></h2>
           <div class="bio-contact">
             <span>E-Mail: <a href="mailto:${escapeHtml(bio.email)}">${escapeHtml(bio.email)}</a></span>
-            <span>Instagram: <a href="${escapeHtml(SITE_DATA.config.instagramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(SITE_DATA.config.instagramHandle)}</a></span>
+            <a href="${escapeHtml(SITE_DATA.config.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="bio-contact-icon" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
           </div>
           <ul class="bio-edu">
             ${bio.education.map(e => `<li>${escapeHtml(e)}</li>`).join('')}
           </ul>
+          ${bio.intro && bio.intro.trim() ? `<div class="bio-intro">${formatEditorialText(bio.intro)}</div>` : ''}
         </div>
         ${sectionsHtml}
       `;
@@ -3299,6 +4309,9 @@
       const openExh = e.target.closest('[data-open-exhibition]');
       if (openExh) { navigate('project', openExh.dataset.openExhibition); return; }
 
+      const exhTypeBtn = e.target.closest('[data-exh-type]');
+      if (exhTypeBtn) { state.exhTypeFilter = exhTypeBtn.dataset.exhType; renderProject(); return; }
+
       const projMode = e.target.closest('[data-project-mode]');
       if (projMode) { state.projectMode = projMode.dataset.projectMode; renderProject(); return; }
 
@@ -3325,6 +4338,9 @@
         renderExhibitionDetail(state.activeExhibitionId);
         return;
       }
+
+      const newsYearBtn = e.target.closest('[data-news-year]');
+      if (newsYearBtn) { state.newsYear = newsYearBtn.dataset.newsYear; renderHome(); return; }
 
       const seriesBtn = e.target.closest('[data-series]');
       if (seriesBtn) { state.projectSeries = seriesBtn.dataset.series; renderProject(); return; }
@@ -3394,13 +4410,26 @@
         if (e.key === 'Escape') closeVideoModal();
         return;
       }
-      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (!document.getElementById('lightbox').classList.contains('open')) {
+        if (state.route === 'project' && state.activeExhibitionId && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
+          const exh = getExhibitions().find(x => x.id === state.activeExhibitionId);
+          const len = exh && exh.installationViews ? exh.installationViews.length : 0;
+          if (len > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+            state.exhSliderIndex = (state.exhSliderIndex + (e.key === 'ArrowRight' ? 1 : -1) + len) % len;
+            renderExhibitionDetail(state.activeExhibitionId);
+          }
+        }
+        return;
+      }
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
       if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
     });
     window.addEventListener('hashchange', () => { parseHash(); renderNav(); renderPage(); });
 
+    if (SITE_DATA.config && SITE_DATA.config.instagramUrl) {
+      document.querySelectorAll('[data-instagram-link]').forEach(a => { a.href = SITE_DATA.config.instagramUrl; });
+    }
     parseHash();
     renderNav();
     renderPage();
